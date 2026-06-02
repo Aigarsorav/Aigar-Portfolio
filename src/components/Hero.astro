@@ -1,0 +1,46 @@
+---
+import { site } from "@/data/site";
+import Terminal from "@/components/Terminal.tsx";
+---
+
+<section class="wrap relative pt-16 pb-20 sm:pt-24">
+  <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <!-- left: identity -->
+    <div class="reveal">
+      <p class="chip">
+        <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
+        {site.role} · KOOD/Jõhvi · open to work
+      </p>
+
+      <h1 class="mt-6 text-5xl sm:text-6xl lg:text-7xl">
+        {site.name}
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+        I build things for the browser — from <span class="text-ink">games</span>
+        to <span class="text-ink">dating apps</span> to
+        <span class="text-accent">this site you're on right now</span>.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projects"
+          class="rounded-lg bg-accent px-5 py-2.5 font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          See my work
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="rounded-lg border border-line px-5 py-2.5 font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+        >
+          Get in touch
+        </a>
+      </div>
+    </div>
+
+    <!-- right: the signature interaction -->
+    <div class="reveal" style="--d: 140ms">
+      <Terminal client:visible />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — "playful but disciplined".
+  Tailwind v4 reads these under @theme and generates utilities:
+    bg-base / bg-surface / text-ink / text-muted / text-accent / border-line
+    font-display / font-sans / font-mono
+  Change a value here and it propagates everywhere.
+*/
+@theme {
+  /* warm-dark, never pure black */
+  --color-base: #1a1613;
+  --color-surface: #221c18;
+  --color-surface-2: #2b231d;
+  --color-line: #3a2f27;
+
+  /* warm off-white ink */
+  --color-ink: #f5ede3;
+  --color-muted: #b6a596;
+
+  /* the one bold accent */
+  --color-accent: #ffb703;
+  --color-accent-soft: #ffce5c;
+  --color-accent-ink: #1a1613; /* text that sits ON the accent */
+
+  /* type — self-hosted variable fonts via @fontsource (imported in BaseLayout) */
+  --font-display: "Syne Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* shared easing */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* subtle warmth: faint radial glow behind the page */
+    background-image: radial-gradient(
+      60rem 40rem at 50% -10%,
+      color-mix(in oklab, var(--color-accent) 7%, transparent),
+      transparent 70%
+    );
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  a { color: inherit; }
+
+  /* visible, on-brand keyboard focus */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-base); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 999px;
+    border: 2px solid var(--color-base);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+}
+
+@layer components {
+  /* a content wrapper used across pages */
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* the accent "chip" used for tags */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-surface) 60%, transparent);
+  }
+}
+
+@layer utilities {
+  /* blinking block caret for the terminal input */
+  .term-caret {
+    display: inline-block;
+    width: 0.6ch;
+    height: 1.05em;
+    margin-left: 0.1ch;
+    transform: translateY(0.15em);
+    background: var(--color-accent);
+    animation: term-blink 1.05s steps(1) infinite;
+  }
+
+  /* staggered entrance for hero pieces — set --d for delay, add .reveal */
+  .reveal {
+    opacity: 0;
+    animation: reveal-up 0.6s var(--ease-out-soft) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes term-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* respect users who don't want motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  /* keep hero content visible if its entrance animation is disabled */
+  .reveal { opacity: 1; }
+  .term-caret { opacity: 1; }
+}

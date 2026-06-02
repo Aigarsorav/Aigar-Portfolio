@@ -1,0 +1,110 @@
+---
+import type { Project } from "@/data/projects";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const isPlaceholder = project.status === "placeholder";
+---
+
+<article
+  class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 transition-colors duration-300 hover:border-accent/50"
+>
+  <!-- cover / embed slot -->
+  <div class="relative aspect-[16/10] overflow-hidden border-b border-line/70 bg-surface-2/50">
+    {
+      project.cover ? (
+        <img
+          src={project.cover}
+          alt={`${project.title} preview`}
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="500"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : project.embeddable ? (
+        // ───────────────────────────────────────────────────────────────
+        // SLOT: playable web-game embed goes here.
+        // Drop your game in as a React island, e.g.:
+        //   import GameEmbed from "@/components/GameEmbed.tsx";
+        //   <GameEmbed client:visible />
+        // and replace this placeholder block.
+        // ───────────────────────────────────────────────────────────────
+        <div class="grid h-full place-items-center bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,rgba(255,183,3,0.04)_10px,rgba(255,183,3,0.04)_20px)] p-6 text-center">
+          <div>
+            <p class="font-mono text-sm text-accent">▶ playable embed</p>
+            <p class="mt-1 font-mono text-xs text-muted">
+              the game mounts right here as a React island
+            </p>
+          </div>
+        </div>
+      ) : (
+        // SLOT: screenshot / live preview for this project.
+        <div class="grid h-full place-items-center p-6 text-center">
+          <div>
+            <p class="font-mono text-sm text-muted">screenshot / live preview</p>
+            <p class="mt-1 font-mono text-xs text-muted/70">
+              add one to /public and set `cover`
+            </p>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      isPlaceholder && (
+        <span class="absolute right-3 top-3 rounded-full border border-accent/40 bg-base/80 px-2.5 py-1 font-mono text-[11px] text-accent backdrop-blur">
+          demo coming
+        </span>
+      )
+    }
+  </div>
+
+  <!-- body -->
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-2xl">{project.title}</h3>
+    <p class="mt-1 text-sm text-accent">{project.tagline}</p>
+    <p class="mt-3 text-sm leading-relaxed text-muted">{project.blurb}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {project.stack.map((tech) => <li class="chip">{tech}</li>)}
+    </ul>
+
+    <div class="mt-6 flex flex-wrap items-center gap-4 pt-2">
+      {
+        project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
+          >
+            Live demo ↗
+          </a>
+        )
+      }
+      {
+        project.repo && (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-medium text-muted underline-offset-4 hover:text-accent hover:underline"
+          >
+            Source ↗
+          </a>
+        )
+      }
+      {
+        isPlaceholder && !project.repo && !project.demo && (
+          <span class="font-mono text-xs text-muted/70">
+            {/* TODO: add repo + demo links in src/data/projects.ts */}
+            repo + demo coming soon
+          </span>
+        )
+      }
+    </div>
+  </div>
+</article>

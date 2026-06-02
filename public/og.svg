@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Aigar Orav — I build things for the browser">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#ffb703" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#1a1613"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- prompt mark -->
+  <g transform="translate(96,112)">
+    <rect width="92" height="92" rx="22" fill="#ffb703"/>
+    <g fill="none" stroke="#1a1613" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 30 L52 46 L30 62"/>
+      <path d="M58 64 H70"/>
+    </g>
+  </g>
+
+  <text x="96" y="320" font-family="Syne, Inter, sans-serif" font-size="92" font-weight="800" fill="#f5ede3">Aigar Orav</text>
+  <text x="98" y="386" font-family="'JetBrains Mono', monospace" font-size="30" fill="#ffb703">junior web developer · Jõhvi, Estonia</text>
+
+  <text x="96" y="486" font-family="Inter, sans-serif" font-size="40" font-weight="500" fill="#b6a596">I build things for the browser — from games</text>
+  <text x="96" y="540" font-family="Inter, sans-serif" font-size="40" font-weight="500" fill="#b6a596">to dating apps to this site you're on right now.</text>
+
+  <text x="1104" y="566" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="26" fill="#6f6357">aigarorav.dev</text>
+</svg>
