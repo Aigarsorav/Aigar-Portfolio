@@ -24,3 +24,6 @@ pnpm-debug.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# stray plan files
+*-goofy-kernighan.md
