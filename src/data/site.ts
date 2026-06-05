@@ -6,8 +6,8 @@ export const site = {
   name: "Aigar Orav",
   /** short handle used in the terminal prompt + footer */
   handle: "aigar",
-  domain: "aigarorav.dev",
-  url: "https://aigarorav.dev",
+  domain: "aigarorav.ee",
+  url: "https://aigarorav.ee",
 
   role: "Full Stack web developer",
   location: "Jõhvi, Estonia",

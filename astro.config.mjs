@@ -9,7 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 // live in src/styles/global.css under @theme).
 // https://astro.build/config
 export default defineConfig({
-  site: "https://aigarorav.dev",
+  site: "https://aigarorav.ee",
   output: "static",
   integrations: [react()],
   vite: {
