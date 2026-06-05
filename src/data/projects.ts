@@ -38,13 +38,13 @@ export const projects: Project[] = [
     title: "The Web Game",
     tagline: "A browser game you can actually play right here.",
     blurb:
-      "TODO: describe the game in a sentence or two — genre, what makes it fun, and what you built (engine, rendering, game loop, input).",
-    stack: ["TypeScript", "Canvas/WebGL", "React island"],
+      "Bomberman meets Packman! Get Ready to go grazy!",
+    stack: ["TypeScript", "Multiplayer", "WebSockets"],
     repo: null, // TODO: game repo URL
-    demo: null, // TODO: live game URL (optional, it also embeds below)
-    cover: null, // TODO: /public/projects/webgame.png
+    demo: null, // TODO: live game URL — only if you host the server somewhere always-on
+    cover: null, // TODO: /public/projects/webgame.png (screenshot or gameplay GIF)
     status: "placeholder",
-    embeddable: true, // playable embed slot is reserved on the card
+    embeddable: false, // multiplayer game needs a running server — show a screenshot + link for now
   },
   {
     slug: "dating-app",

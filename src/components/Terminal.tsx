@@ -57,7 +57,7 @@ const commands: Record<string, Command> = {
     desc: "the short version of who I am",
     run: () => [
       out(`${site.name} — ${site.role.toLowerCase()}, ${site.location}.`),
-      out("finishing KOOD/Jõhvi. strongest in TypeScript; also Java, Python, learning PHP."),
+      out("from KOOD/Jõhvi. strongest in TypeScript; also Java, Python, learning PHP."),
       out("I like building consumer things with personality — games, a dating app, this."),
       out("full story →", "/about"),
     ],

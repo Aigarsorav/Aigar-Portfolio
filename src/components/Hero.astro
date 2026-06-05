@@ -1,6 +1,10 @@
 ---
 import { site } from "@/data/site";
-import Terminal from "@/components/Terminal.tsx";
+
+// PHOTO SLOT — drop a portrait at `public/me.jpg` (or change the path/alt below).
+// The terminal island used to live here; it's parked in `Terminal.tsx` for later.
+const photo = "/me.jpg";
+const hasPhoto = true; // flip to false to show the placeholder frame instead
 ---
 
 <section class="wrap relative pt-16 pb-20 sm:pt-24">
@@ -38,9 +42,41 @@ import Terminal from "@/components/Terminal.tsx";
       </div>
     </div>
 
-    <!-- right: the signature interaction -->
+    <!-- right: portrait -->
     <div class="reveal" style="--d: 140ms">
-      <Terminal client:visible />
+      <div class="relative mx-auto max-w-sm lg:max-w-none">
+        <!-- soft amber glow behind the frame -->
+        <div
+          class="pointer-events-none absolute -inset-3 rounded-3xl bg-accent/10 blur-2xl"
+          aria-hidden="true"
+        >
+        </div>
+
+        <div
+          class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface/60 shadow-2xl shadow-black/40"
+        >
+          {
+            hasPhoto ? (
+              <img
+                src={photo}
+                alt={`Portrait of ${site.name}`}
+                width="640"
+                height="800"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            ) : (
+              <div class="flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center">
+                <span class="font-mono text-sm text-accent">// your photo here</span>
+                <p class="max-w-[14rem] text-sm text-muted">
+                  Drop a portrait at <code class="text-ink">public/me.jpg</code>
+                </p>
+              </div>
+            )
+          }
+        </div>
+      </div>
     </div>
   </div>
 </section>

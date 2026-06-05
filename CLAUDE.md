@@ -77,7 +77,7 @@ on the table:
   screenshot / live preview, stack used, what I built, GitHub link, live demo link.
 - **About** — short, no "passionate developer eager to learn" energy. KOOD/Jõhvi, languages,
   what I actually care about building.
-- **`/uses`** (or `/stack`) — list of tools, editor, OS, libraries. Small page, dev-culture
+- **`/tools`** (or `/stack`) — list of tools, editor, OS, libraries. Small page, dev-culture
   signal.
 - **`/404`** — the weird thing if I go that route.
 - **Contact / footer** — email, GitHub, LinkedIn, maybe a Bluesky/X.
@@ -124,7 +124,7 @@ the deadline. Get the boring infra out of the way.
 - Mobile pass — every breakpoint, every page
 - Lighthouse audit, fix anything below **95**
 - SEO basics (meta tags, OG image, favicon)
-- `/uses` page
+- `/tools` page
 - Custom `/404` page
 - Copy editing — kill anything that sounds generic
 - Set up custom domain on `Vercel` (buy from Cloudflare Registrar — `.dev` or `.com`

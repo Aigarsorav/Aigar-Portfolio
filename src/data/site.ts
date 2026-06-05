@@ -9,7 +9,7 @@ export const site = {
   domain: "aigarorav.dev",
   url: "https://aigarorav.dev",
 
-  role: "Junior web developer",
+  role: "Full Stack web developer",
   location: "Jõhvi, Estonia",
 
   /** hero one-liner (locked in the gameplan) */
@@ -18,7 +18,7 @@ export const site = {
 
   /** one-sentence meta description for SEO/OG */
   description:
-    "Aigar Orav — junior web developer from KOOD/Jõhvi. I build playful things for the browser: games, a dating app, and this site.",
+    "Aigar Orav — Full Stack web developer from KOOD/Jõhvi. I build playful things for the browser: games, a dating app, and this site.",
 
   email: "orav.aigar@gmail.com",
 
