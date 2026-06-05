@@ -1,10 +1,20 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site } from "@/data/site";
+import fs from "node:fs";
 
-// The PDF lives in /public, so it's served from the site root.
+// The downloadable PDF lives in /public, served from the site root.
 const pdf = "/resume.pdf";
 const downloadName = `${site.name.replace(/\s+/g, "-")}-resume.pdf`;
+
+// Rendered page image(s) of the PDF (resume-page-1.jpg, -2, …). Auto-discovered
+// so a multi-page resume just works. Regenerate with:
+//   pdftoppm -jpeg -r 200 -jpegopt quality=88 public/resume.pdf public/resume-page
+const pages = fs
+  .readdirSync("public")
+  .filter((f) => /^resume-page-\d+\.jpg$/.test(f))
+  .sort()
+  .map((f) => `/${f}`);
 ---
 
 <BaseLayout
@@ -16,9 +26,6 @@ const downloadName = `${site.name.replace(/\s+/g, "-")}-resume.pdf`;
       <div>
         <p class="font-mono text-sm text-accent">// resume</p>
         <h1 class="mt-3 text-4xl sm:text-5xl">My résumé</h1>
-        <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-          The one-page version. Open it full-screen or grab the PDF.
-        </p>
       </div>
 
       <div class="flex flex-wrap gap-3">
@@ -40,17 +47,21 @@ const downloadName = `${site.name.replace(/\s+/g, "-")}-resume.pdf`;
       </div>
     </div>
 
-    <!--
-      Inline preview. Desktop browsers render the PDF in the iframe; some mobile
-      browsers don't, so the buttons above are the reliable fallback.
-    -->
-    <div class="mt-10 overflow-hidden rounded-2xl border border-line bg-surface/40">
-      <iframe
-        src={`${pdf}#view=FitH`}
-        title={`${site.name} résumé`}
-        class="h-[80vh] w-full"
-        loading="lazy"
-      ></iframe>
+    <!-- The résumé itself, rendered as image(s) at the container's full width. -->
+    <div class="mt-10 space-y-6">
+      {
+        pages.map((src, i) => (
+          <img
+            src={src}
+            alt={`${site.name} résumé${pages.length > 1 ? ` — page ${i + 1}` : ""}`}
+            width="1655"
+            height="2340"
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            class="w-full rounded-2xl border border-line shadow-xl shadow-black/30"
+          />
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
