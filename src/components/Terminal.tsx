@@ -58,7 +58,7 @@ const commands: Record<string, Command> = {
     run: () => [
       out(`${site.name} — ${site.role.toLowerCase()}, ${site.location}.`),
       out("from KOOD/Jõhvi. strongest in TypeScript; also Java, Python, learning PHP."),
-      out("I like building consumer things with personality — games, a dating app, this."),
+      out("I like building consumer focused products with personality — games, a dating app, this."),
       out("full story →", "/about"),
     ],
   },
@@ -87,7 +87,7 @@ const commands: Record<string, Command> = {
   // --- a couple of hidden ones, for the curious ---
   ls: {
     desc: "",
-    run: () => [out("about/   projects/   uses/   contact/   secrets/ (locked)")],
+    run: () => [out("about/   projects/   tools/   contact/   secrets/ (locked)")],
   },
   sudo: {
     desc: "",

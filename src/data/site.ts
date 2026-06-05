@@ -24,7 +24,7 @@ export const site = {
 
   /** Footer + contact links. TODO: confirm/replace usernames + URLs. */
   links: {
-    github: "https://github.com/aigarorav", // TODO: confirm GitHub username
+    github: "https://github.com/Aigarsorav",
     linkedin: "https://www.linkedin.com/in/aigarorav", // TODO: confirm LinkedIn URL
     // Optional extras — set to null to hide them in the footer:
     bluesky: null as string | null, // e.g. "https://bsky.app/profile/aigar.dev"

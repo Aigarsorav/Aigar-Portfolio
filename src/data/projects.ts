@@ -59,11 +59,24 @@ export const projects: Project[] = [
     tagline: "A dating app — smart matching, profiles, and real-time chat.",
     blurb:
       "Full-stack dating app: a matching algorithm pairs people on gender preference, age, location and shared interests, then a WebSocket-powered chat — typing indicators, unread badges, live delivery — lets matches talk in real time. React front end, Spring Boot API, Dockerized with Postgres.",
-    stack: ["TypeScript", "React", "Spring Boot", "PostgreSQL", "WebSocket"],
+    stack: ["TypeScript", "React", "Java", "Spring Boot", "PostgreSQL", "Docker"],
     repo: "https://github.com/Aigarsorav/Matchme",
     demo: null, // no always-on demo — runs locally via Docker
     cover: "/projects/matchme.jpg",
     video: "/projects/matchme.mp4",
+    status: "live",
+  },
+  {
+    slug: "terramantes",
+    title: "Terramantes",
+    tagline: "An online store for Italian gourmet foods.",
+    blurb:
+      "A full e-commerce storefront — browsable catalog with category navigation, a price-range filter, sortable results, quick-view and add-to-cart across 40+ products with size/variant options. Built and themed end to end.",
+    stack: ["WordPress", "WooCommerce", "PHP", "JavaScript"], // inferred from the screenshot — correct if you built it differently
+    repo: null, // no public source for this one
+    demo: "https://terramantes.ee", // the live store
+    cover: "/projects/terramantes.jpg",
+    video: "/projects/terramantes.mp4",
     status: "live",
   },
   {
@@ -74,8 +87,8 @@ export const projects: Project[] = [
       "Built from scratch with hand-written components (no UI library) so the design is mine. Static-first Astro that ships near-zero JS, with a single React island for the interactive terminal. Type-safe end to end, Lighthouse-tuned, deployed on Vercel.",
     stack: ["Astro", "TypeScript", "Tailwind", "React", "Vercel"],
     repo: "https://github.com/Aigarsorav/Aigar-portfolio",
-    demo: "https://aigarorav.dev",
-    cover: null,
+    demo: null, // it's the page you're already on — no separate "live demo" link needed
+    cover: "/projects/thispage.jpg",
     status: "live",
   },
 ];
