@@ -4,6 +4,10 @@ import Hero from "@/components/Hero.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import { site } from "@/data/site";
 import { projects } from "@/data/projects";
+
+// Show the first three on top; the rest hide behind a "See more" toggle.
+const featuredProjects = projects.slice(0, 3);
+const moreProjects = projects.slice(3);
 ---
 
 <BaseLayout>
@@ -25,8 +29,34 @@ import { projects } from "@/data/projects";
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {featuredProjects.map((project) => <ProjectCard project={project} />)}
     </div>
+
+    {
+      moreProjects.length > 0 && (
+        <Fragment>
+          <div class="mt-8 flex justify-center">
+            <button
+              id="see-more-projects"
+              type="button"
+              aria-expanded="false"
+              aria-controls="more-projects"
+              class="rounded-lg border border-line px-6 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+            >
+              See more
+            </button>
+          </div>
+
+          <div id="more-projects" hidden>
+            <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {moreProjects.map((project) => (
+                <ProjectCard project={project} />
+              ))}
+            </div>
+          </div>
+        </Fragment>
+      )
+    }
   </section>
 
   <!-- ABOUT TEASER -->
@@ -59,4 +89,17 @@ import { projects } from "@/data/projects";
       </div>
     </div>
   </section>
+
+  <script>
+    // Reveal the rest of the projects on demand (keeps the section tidy).
+    const seeMore = document.getElementById("see-more-projects");
+    const moreProjects = document.getElementById("more-projects");
+    if (seeMore && moreProjects) {
+      seeMore.addEventListener("click", () => {
+        moreProjects.hidden = !moreProjects.hidden;
+        seeMore.setAttribute("aria-expanded", String(!moreProjects.hidden));
+        seeMore.textContent = moreProjects.hidden ? "See more" : "See less";
+      });
+    }
+  </script>
 </BaseLayout>
