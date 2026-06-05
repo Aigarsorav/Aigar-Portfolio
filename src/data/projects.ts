@@ -24,8 +24,14 @@ export interface Project {
   /** repo + live demo (null = not ready yet) */
   repo: string | null;
   demo: string | null;
-  /** path to a screenshot in /public (null = show placeholder art) */
+  /** path to a screenshot in /public (null = show placeholder art); also used as the video poster */
   cover: string | null;
+  /**
+   * path to a short looping preview video in /public, e.g. "/projects/apple-rush.mp4"
+   * (null = no video). Always pair it with `cover` — that image is the poster shown
+   * before the clip loads and if autoplay is blocked / reduced-motion is on.
+   */
+  video?: string | null;
   /** "placeholder" renders the "demo coming" slot + a TODO note */
   status: ProjectStatus;
   /** the webgame gets a live React-island embed on its card */
@@ -35,28 +41,30 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "webgame",
-    title: "The Web Game",
-    tagline: "A browser game you can actually play right here.",
+    title: "Apple Rush",
+    tagline: "Real-time multiplayer browser game — race to collect apples.",
     blurb:
-      "Bomberman meets Packman! Get Ready to go grazy!",
-    stack: ["TypeScript", "Multiplayer", "WebSockets"],
-    repo: null, // TODO: game repo URL
-    demo: null, // TODO: live game URL — only if you host the server somewhere always-on
-    cover: null, // TODO: /public/projects/webgame.png (screenshot or gameplay GIF)
-    status: "placeholder",
-    embeddable: false, // multiplayer game needs a running server — show a screenshot + link for now
+      "Server-authoritative multiplayer on Node + Socket.IO: the server owns movement, collision, spawning and scoring so every session stays fair and in sync. Rendered entirely with the DOM and CSS transforms — no canvas. First to 10 apples wins.",
+    stack: ["TypeScript", "Node.js", "Socket.IO", "Express", "Vite"],
+    repo: "https://github.com/Aigarsorav/Apple-Rush",
+    demo: null, // no always-on demo: runs locally behind a Cloudflare Quick Tunnel that changes each run
+    cover: "/projects/apple-rush.jpg", // poster shown before the clip plays
+    video: "/projects/apple-rush.mp4", // looping in-view preview
+    status: "live",
+    embeddable: false, // multiplayer game needs a running server — show the looping preview + link instead
   },
   {
     slug: "dating-app",
-    title: "The Dating App",
-    tagline: "Consumer product with personality — matching, profiles, chat.",
+    title: "MatchMe",
+    tagline: "A dating app — smart matching, profiles, and real-time chat.",
     blurb:
-      "TODO: describe the dating app — the problem, the standout feature, and your role (frontend, API, realtime, auth, etc.).",
-    stack: ["TypeScript", "React", "API", "Database"],
-    repo: null, // TODO: dating app repo URL
-    demo: null, // TODO: live demo URL
-    cover: null, // TODO: /public/projects/dating-app.png
-    status: "placeholder",
+      "Full-stack dating app: a matching algorithm pairs people on gender preference, age, location and shared interests, then a WebSocket-powered chat — typing indicators, unread badges, live delivery — lets matches talk in real time. React front end, Spring Boot API, Dockerized with Postgres.",
+    stack: ["TypeScript", "React", "Spring Boot", "PostgreSQL", "WebSocket"],
+    repo: "https://github.com/Aigarsorav/Matchme",
+    demo: null, // no always-on demo — runs locally via Docker
+    cover: "/projects/matchme.jpg",
+    video: "/projects/matchme.mp4",
+    status: "live",
   },
   {
     slug: "this-site",
@@ -65,7 +73,7 @@ export const projects: Project[] = [
     blurb:
       "Built from scratch with hand-written components (no UI library) so the design is mine. Static-first Astro that ships near-zero JS, with a single React island for the interactive terminal. Type-safe end to end, Lighthouse-tuned, deployed on Vercel.",
     stack: ["Astro", "TypeScript", "Tailwind", "React", "Vercel"],
-    repo: "https://github.com/aigarorav/portfolio", // TODO: confirm repo URL
+    repo: "https://github.com/Aigarsorav/Aigar-portfolio",
     demo: "https://aigarorav.dev",
     cover: null,
     status: "live",

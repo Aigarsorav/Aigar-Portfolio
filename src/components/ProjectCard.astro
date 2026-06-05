@@ -14,7 +14,23 @@ const isPlaceholder = project.status === "placeholder";
   <!-- cover / embed slot -->
   <div class="relative aspect-[16/10] overflow-hidden border-b border-line/70 bg-surface-2/50">
     {
-      project.cover ? (
+      project.video ? (
+        // Looping, muted preview — a lightweight GIF replacement. `preload="none"`
+        // + the poster image means nothing downloads until the card scrolls into
+        // view, where the script at the bottom of this file presses play.
+        <video
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          poster={project.cover ?? undefined}
+          muted
+          loop
+          playsinline
+          preload="none"
+          data-autoplay
+          aria-label={`${project.title} preview`}
+        >
+          <source src={project.video} type="video/mp4" />
+        </video>
+      ) : project.cover ? (
         <img
           src={project.cover}
           alt={`${project.title} preview`}
@@ -108,3 +124,26 @@ const isPlaceholder = project.status === "placeholder";
     </div>
   </div>
 </article>
+
+<script>
+  // Lazy-play the project preview videos: start each clip when it scrolls into
+  // view, pause it when it leaves. Combined with preload="none" + a poster image,
+  // nothing downloads until needed — keeps the home page light and Lighthouse-happy.
+  // Honors reduced-motion (the poster screenshot just stays put).
+  const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (videos.length && !reduceMotion && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    videos.forEach((video) => io.observe(video));
+  }
+</script>
