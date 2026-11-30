@@ -66,7 +66,7 @@ const commands: Record<string, Command> = {
       out(`${site.name} — ${site.role.toLowerCase()}, ${site.location}.`),
       out("Tallinn-based, trained at KOOD/Jõhvi. TypeScript and Java/Spring Boot, plus Go and Dart."),
       out("I build AI-assisted and own the spec, the rules and the testing."),
-      out("I can also do it by hand: MatchMe is hand-written, all of it."),
+      out("I can also do it by hand: MatchMe and Apple Rush are hand-written."),
       out("full story →", "/about"),
     ],
   },

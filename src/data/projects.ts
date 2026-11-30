@@ -75,8 +75,9 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "TypeScript", "Supabase", "Gemma", "Ollama", "Telegram Bot API", "Zod", "Vercel"],
     role: "Product and direction, with close testing throughout.",
     status: "Proof of concept",
-    repo: "https://github.com/yacht-intelligence/yacht-intellgigence-poc",
+    repo: null, // the client's repo — not mine to link
     demo: "https://yacht-intelligence-poc.vercel.app",
+    note: "Client repo (private)",
     cover: "/projects/bridgeopsx.jpg",
     video: "/projects/bridgeopsx.mp4",
   },
@@ -167,13 +168,14 @@ export const projects: Project[] = [
     title: "Apple Rush",
     tagline: "Real-time multiplayer browser game — race to collect apples.",
     blurb:
-      "Server-authoritative multiplayer on Node and Socket.IO: the server owns movement, collision, spawning and scoring. Rendered with the DOM and CSS transforms, no canvas.",
+      "Written by hand. Server-authoritative multiplayer on Node and Socket.IO: the server owns movement, collision, spawning and scoring. Rendered with the DOM and CSS transforms, no canvas.",
     stack: ["TypeScript", "Node.js", "Socket.IO", "Express", "Vite"],
     status: "Source only",
     repo: "https://github.com/Aigarsorav/Apple-Rush",
     demo: null,
     cover: "/projects/apple-rush.jpg",
     video: "/projects/apple-rush.mp4",
+    badge: "Hand-written",
   },
   {
     slug: "terramantes",
