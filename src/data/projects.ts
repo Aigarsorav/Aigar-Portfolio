@@ -93,7 +93,7 @@ export const projects: Project[] = [
       "A Go agent on the warehouse PC asks the NVR for only the needed minute: about 1.8 s in a test, instead of a 49 s full-segment download.",
       "Progressive HLS upload over a slow line brings click-to-play to about 3 s in tests.",
     ],
-    role: "The brief was speed, so this one was built AI-first: a working version in about 20–30 hours with Claude Code, then 10–20 hours of bug fixes.",
+    role: "I designed all of it: how it works, and how the Hikvision recorder, the label printers and the cameras fit together. That was about 10 hours of research and design. The code was an AI-first sprint: 12 hours of agent work with Claude Code, then 12 hours of fixes and speed-ups after the client tested it for two weeks.",
     stack: ["Next.js 16", "TypeScript", "Go", "Neon Postgres", "Cloudflare R2", "hls.js", "ffmpeg", "Vercel"],
     status: "Live",
     repo: null,
