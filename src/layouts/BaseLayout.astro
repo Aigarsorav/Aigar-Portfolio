@@ -57,6 +57,8 @@ const { title, description, image } = Astro.props;
       // Lazy-play preview clips: play when scrolled into view, pause when out.
       // preload="none" + poster means nothing downloads until needed.
       // Reduced-motion users just keep the poster image.
+      // Clips play a little slower than recorded so there is time to read them.
+      const PREVIEW_SPEED = 0.85;
       const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (videos.length && !reduceMotion && "IntersectionObserver" in window) {
@@ -64,13 +66,19 @@ const { title, description, image } = Astro.props;
           (entries) => {
             for (const entry of entries) {
               const v = entry.target as HTMLVideoElement;
-              if (entry.isIntersecting) v.play().catch(() => {});
-              else v.pause();
+              if (entry.isIntersecting) {
+                v.playbackRate = PREVIEW_SPEED;
+                v.play().catch(() => {});
+              } else v.pause();
             }
           },
           { threshold: 0.25 },
         );
-        videos.forEach((v) => io.observe(v));
+        videos.forEach((v) => {
+          // defaultPlaybackRate keeps the speed when the clip loads or loops
+          v.defaultPlaybackRate = PREVIEW_SPEED;
+          io.observe(v);
+        });
       }
     </script>
   </body>

@@ -77,7 +77,7 @@ export const projects: Project[] = [
     status: "Proof of concept",
     repo: null, // the client's repo — not mine to link
     demo: "https://yacht-intelligence-poc.vercel.app",
-    note: "Client repo (private)",
+    note: "Work in progress",
     cover: "/projects/bridgeopsx.jpg",
     video: "/projects/bridgeopsx.mp4",
   },

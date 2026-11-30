@@ -64,6 +64,7 @@ are in the `[data-theme="light"]` block. The terminal stays dark in both.
 - **Add or edit a project:** `src/data/projects.ts`. Put a poster image and a short
   muted clip in `public/projects/` and point `cover` / `video` at them.
   `tier: "featured"` renders a full case study, `tier: "earlier"` a compact card.
+  Clips play at 85% speed; change `PREVIEW_SPEED` in `src/layouts/BaseLayout.astro`.
 - **Name, email, links, location:** `src/data/site.ts`.
 - **Resume:** the source is `resume-src/resume.html` (needs the Poppins font installed).
   Print it to `public/resume.pdf` (A4, no margins, no headers), then regenerate the page
