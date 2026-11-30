@@ -8,13 +8,17 @@ const pdf = "/resume.pdf";
 const downloadName = `${site.name.replace(/\s+/g, "-")}-resume.pdf`;
 
 // Rendered page image(s) of the PDF (resume-page-1.jpg, -2, …). Auto-discovered
-// so a multi-page resume just works. Regenerate with:
-//   pdftoppm -jpeg -r 200 -jpegopt quality=88 public/resume.pdf public/resume-page
+// so a multi-page resume just works. The README has the commands to regenerate them.
 const pages = fs
   .readdirSync("public")
   .filter((f) => /^resume-page-\d+\.jpg$/.test(f))
   .sort()
   .map((f) => `/${f}`);
+
+// Phones get a smaller copy (resume-small-N.jpg, 900px wide) when one exists.
+const smallCopy = (src: string): string => src.replace("resume-page-", "resume-small-");
+const srcset = (src: string): string | undefined =>
+  fs.existsSync(`public${smallCopy(src)}`) ? `${smallCopy(src)} 900w, ${src} 1655w` : undefined;
 ---
 
 <BaseLayout
@@ -40,7 +44,7 @@ const pages = fs
         <a
           href={pdf}
           download={downloadName}
-          class="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
+          class="rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
         >
           Download PDF ↓
         </a>
@@ -53,12 +57,14 @@ const pages = fs
         pages.map((src, i) => (
           <img
             src={src}
+            srcset={srcset(src)}
+            sizes="(min-width: 56rem) 54rem, 100vw"
             alt={`${site.name} résumé${pages.length > 1 ? ` — page ${i + 1}` : ""}`}
             width="1655"
             height="2340"
             loading={i === 0 ? "eager" : "lazy"}
             decoding="async"
-            class="w-full rounded-2xl border border-line shadow-xl shadow-black/30"
+            class="w-full rounded-2xl border border-line shadow-xl shadow-shade/30"
           />
         ))
       }

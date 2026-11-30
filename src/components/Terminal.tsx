@@ -206,7 +206,9 @@ export default function Terminal({ projects }: { projects: TerminalProject[] }) 
     <div className="not-prose">
       {/* window chrome */}
       <div
-        className="overflow-hidden rounded-xl border border-line bg-surface/80 shadow-2xl shadow-black/40 backdrop-blur"
+        // data-theme="dark": the terminal keeps its dark look on the light page too
+        data-theme="dark"
+        className="overflow-hidden rounded-xl border border-line bg-surface/80 shadow-2xl shadow-shade/40 backdrop-blur on-light:bg-surface"
         onClick={focusInput}
       >
         <div className="flex items-center gap-2 border-b border-line/80 bg-surface-2/60 px-4 py-2.5">
@@ -243,7 +245,7 @@ export default function Terminal({ projects }: { projects: TerminalProject[] }) 
                 </a>
               ) : (
                 <span
-                  className={line.type === "error" ? "text-[#ff8f7a]" : "text-muted"}
+                  className={line.type === "error" ? "text-danger" : "text-muted"}
                 >
                   {line.text}
                 </span>

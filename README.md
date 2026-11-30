@@ -49,9 +49,15 @@ src/
 resume-src/        # editable source of the resume PDF (not served)
 public/
   projects/        # poster image (.jpg) + short preview clip (.mp4) per project
-  resume.pdf       resume-page-1.jpg
+  resume.pdf       resume-page-1.jpg   resume-small-1.jpg
   favicon.svg      og.png (social share image; og.svg is its source)
 ```
+
+## Themes
+
+Dark is the default; the sun/moon button in the nav switches to light and remembers the
+choice. Both themes use the same tokens in `src/styles/global.css` — the light values
+are in the `[data-theme="light"]` block. The terminal stays dark in both.
 
 ## Updating content
 
@@ -60,8 +66,10 @@ public/
   `tier: "featured"` renders a full case study, `tier: "earlier"` a compact card.
 - **Name, email, links, location:** `src/data/site.ts`.
 - **Resume:** the source is `resume-src/resume.html` (needs the Poppins font installed).
-  Print it to `public/resume.pdf` (A4, no margins, no headers), then regenerate the page image:
-  `pdftoppm -jpeg -r 200 -scale-to-x 1655 -scale-to-y 2340 -jpegopt quality=88 public/resume.pdf public/resume-page`
+  Print it to `public/resume.pdf` (A4, no margins, no headers), then regenerate the page
+  images (full size, and a smaller copy for phones):
+  `pdftoppm -jpeg -r 200 -scale-to-x 1655 -scale-to-y 2340 -jpegopt quality=88,progressive=y public/resume.pdf public/resume-page`
+  `pdftoppm -jpeg -r 200 -scale-to-x 900 -scale-to-y 1272 -jpegopt quality=85,progressive=y public/resume.pdf public/resume-small`
 
 ## Deploy (Vercel + GitHub)
 

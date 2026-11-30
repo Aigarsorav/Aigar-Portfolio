@@ -9,7 +9,7 @@ const prompt = `${site.handle}@portfolio:~$`;
   <section class="wrap grid min-h-[60vh] place-items-center py-20">
     <div class="w-full max-w-xl">
       <h1 class="sr-only">Page not found</h1>
-      <div class="overflow-hidden rounded-xl border border-line bg-surface/80 shadow-2xl shadow-black/40">
+      <div data-theme="dark" class="overflow-hidden rounded-xl border border-line bg-surface/80 shadow-2xl shadow-shade/40 on-light:bg-surface">
         <div class="flex items-center gap-2 border-b border-line/80 bg-surface-2/60 px-4 py-2.5">
           <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
           <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
@@ -21,7 +21,7 @@ const prompt = `${site.handle}@portfolio:~$`;
             <span class="text-accent">{prompt}</span>
             <span class="text-ink">cd {Astro.url.pathname}</span>
           </p>
-          <p class="mt-2 text-[#ff8f7a]">
+          <p class="mt-2 text-danger">
             bash: cd: {Astro.url.pathname}: No such file or directory
           </p>
           <p class="mt-4 text-muted">
@@ -34,7 +34,7 @@ const prompt = `${site.handle}@portfolio:~$`;
       <div class="mt-5 flex flex-wrap gap-3">
         <a
           href="/"
-          class="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
+          class="rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
         >
           cd ~
         </a>

@@ -20,7 +20,7 @@ const isActive = (href: string) =>
       class="group inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight"
     >
       <span
-        class="grid h-7 w-7 place-items-center rounded-md bg-accent font-mono text-sm text-accent-ink transition-transform duration-300 group-hover:-rotate-6"
+        class="grid h-7 w-7 place-items-center rounded-md bg-accent-fill font-mono text-sm text-accent-ink transition-transform duration-300 group-hover:-rotate-6"
         aria-hidden="true"
       >
         {site.handle.charAt(0).toUpperCase()}
@@ -28,58 +28,99 @@ const isActive = (href: string) =>
       <span>{site.name}</span>
     </a>
 
-    <!-- desktop nav -->
-    <ul class="hidden items-center gap-1 sm:flex sm:gap-2">
-      {
-        links.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class:list={[
-                "rounded-md px-3 py-2 text-sm text-muted transition-colors duration-200 hover:text-ink",
-                isActive(link.href) && "text-ink",
-              ]}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-      <li>
-        <a
-          href={`mailto:${site.email}`}
-          class="ml-1 rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
-        >
-          Contact
-        </a>
-      </li>
-    </ul>
+    <div class="flex items-center gap-2">
+      <!-- desktop nav -->
+      <ul class="hidden items-center gap-1 sm:flex sm:gap-2">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "rounded-md px-3 py-2 text-sm text-muted transition-colors duration-200 hover:text-ink",
+                  isActive(link.href) && "text-ink",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={`mailto:${site.email}`}
+            class="ml-1 rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+          >
+            Contact
+          </a>
+        </li>
+      </ul>
 
-    <!-- mobile toggle -->
-    <button
-      id="nav-toggle"
-      type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink transition-colors duration-200 hover:border-accent hover:text-accent sm:hidden"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
+      <!-- light / dark button (all screen sizes) -->
+      <button
+        id="theme-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+        aria-label="Switch to light theme"
       >
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
+        <svg
+          class="theme-icon-sun"
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg
+          class="theme-icon-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+
+      <!-- mobile toggle -->
+      <button
+        id="nav-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink transition-colors duration-200 hover:border-accent hover:text-accent sm:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </nav>
 
   <!-- mobile menu panel -->
@@ -127,4 +168,28 @@ const isActive = (href: string) =>
       a.addEventListener("click", () => setOpen(false)),
     );
   }
+
+  // Light / dark button. The saved choice is applied before paint by the inline
+  // script in BaseLayout.astro; this only handles the click.
+  const themeToggle = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const syncLabel = () =>
+    themeToggle?.setAttribute(
+      "aria-label",
+      root.dataset.theme === "light" ? "Switch to dark theme" : "Switch to light theme",
+    );
+  themeToggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // private mode etc. — the theme still changes for this page view
+    }
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "light" ? "#faf6ef" : "#1a1613");
+    syncLabel();
+  });
+  syncLabel();
 </script>

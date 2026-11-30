@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `on-light:` utilities apply while the page is in the light theme */
+@custom-variant on-light (&:where([data-theme="light"] *));
+
 /*
   Design tokens — "playful but disciplined".
   Tailwind v4 reads these under @theme and generates utilities:
@@ -19,9 +22,14 @@
   --color-muted: #b6a596;
 
   /* the one bold accent */
-  --color-accent: #ffb703;
+  --color-accent: #ffb703; /* accent text, borders, links */
   --color-accent-soft: #ffce5c;
-  --color-accent-ink: #1a1613; /* text that sits ON the accent */
+  --color-accent-fill: #ffb703; /* solid amber fills (buttons, logo) — same in both themes */
+  --color-accent-ink: #1a1613; /* text that sits ON the amber fill */
+
+  /* error text (terminal) and the tint of drop shadows */
+  --color-danger: #ff8f7a;
+  --color-shade: #000000;
 
   /* type — self-hosted variable fonts via @fontsource (imported in BaseLayout) */
   --font-display: "Syne Variable", ui-sans-serif, system-ui, sans-serif;
@@ -33,6 +41,47 @@
 }
 
 @layer base {
+  /*
+    Themes. Dark is the default (the values in @theme above). The button in
+    Nav.astro sets data-theme="light" on <html>, which swaps the same tokens for
+    light values. Any element can opt back into dark with data-theme="dark" —
+    the terminal does, so it stays a dark window on the light page.
+  */
+  [data-theme="light"] {
+    color-scheme: light;
+    --color-base: #faf6ef;
+    --color-surface: #f3ecdf;
+    --color-surface-2: #eae0d0;
+    --color-line: #d8cab5;
+    --color-ink: #1f1915;
+    --color-muted: #5a4d41;
+    /* amber text is unreadable on a light page, so text/borders go darker */
+    --color-accent: #9a4a00;
+    --color-accent-soft: #b86200;
+    --color-danger: #b3261e;
+    --color-shade: #6b4f2e;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-base: #1a1613;
+    --color-surface: #221c18;
+    --color-surface-2: #2b231d;
+    --color-line: #3a2f27;
+    --color-ink: #f5ede3;
+    --color-muted: #b6a596;
+    --color-accent: #ffb703;
+    --color-accent-soft: #ffce5c;
+    --color-danger: #ff8f7a;
+    --color-shade: #000000;
+  }
+  /* a themed element sets its own text colour instead of inheriting the page's */
+  [data-theme] { color: var(--color-ink); }
+
+  /* the toggle shows a sun in dark mode and a moon in light mode */
+  .theme-icon-moon { display: none; }
+  html[data-theme="light"] .theme-icon-sun { display: none; }
+  html[data-theme="light"] .theme-icon-moon { display: block; }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -74,7 +123,7 @@
   }
 
   ::selection {
-    background: var(--color-accent);
+    background: var(--color-accent-fill);
     color: var(--color-accent-ink);
   }
 

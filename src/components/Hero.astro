@@ -22,14 +22,14 @@ const terminalProjects = featured.map(({ title, status, slug }) => ({ title, sta
       <div class="reveal">
         <p class="chip">
           <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-fill/60"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-fill"></span>
           </span>
           Open to work · {site.location}
         </p>
 
         <h1 class="mt-6 text-5xl sm:text-7xl lg:text-8xl">
-          {firstName}{" "}<br />{restOfName.join(" ")}<span class="text-accent">.</span>
+          {firstName}{" "}<br />{restOfName.join(" ")}<span class="text-accent-fill">.</span>
         </h1>
 
         <p class="mt-6 text-sm font-mono text-accent">{site.role}</p>
@@ -43,7 +43,7 @@ const terminalProjects = featured.map(({ title, status, slug }) => ({ title, sta
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#projects"
-            class="rounded-lg bg-accent px-5 py-2.5 font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
+            class="rounded-lg bg-accent-fill px-5 py-2.5 font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
           >
             See my work
           </a>
@@ -72,7 +72,7 @@ const terminalProjects = featured.map(({ title, status, slug }) => ({ title, sta
       <div class="reveal" style="--d: 140ms">
         <div class="relative mx-auto max-w-md lg:max-w-none">
           <div
-            class="pointer-events-none absolute -inset-3 rounded-3xl bg-accent/10 blur-2xl"
+            class="pointer-events-none absolute -inset-3 rounded-3xl bg-accent-fill/10 blur-2xl"
             aria-hidden="true"
           >
           </div>

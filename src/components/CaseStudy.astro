@@ -22,14 +22,14 @@ const flip = index % 2 === 1;
   <div class:list={["lg:col-span-7", flip && "lg:order-2"]}>
     <div class="relative lg:sticky lg:top-24">
       <div
-        class="pointer-events-none absolute -inset-4 rounded-3xl bg-accent/[0.06] blur-2xl"
+        class="pointer-events-none absolute -inset-4 rounded-3xl bg-accent-fill/[0.06] blur-2xl"
         aria-hidden="true"
       >
       </div>
 
       {
         portrait ? (
-          <div class="relative mx-auto w-[15rem] rounded-[2.2rem] border border-line bg-surface p-2 shadow-2xl shadow-black/50 sm:w-[17rem]">
+          <div class="relative mx-auto w-[15rem] rounded-[2.2rem] border border-line bg-surface p-2 shadow-2xl shadow-shade/50 sm:w-[17rem]">
             <div class="relative aspect-[780/1828] w-full overflow-hidden rounded-[1.7rem]">
               <img
                 src={project.cover}
@@ -52,7 +52,7 @@ const flip = index % 2 === 1;
             </div>
           </div>
         ) : (
-          <div class="relative overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/50">
+          <div class="relative overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-shade/50">
             <div class="flex items-center gap-1.5 border-b border-line/80 bg-surface-2/70 px-3 py-2">
               <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
               <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
@@ -129,7 +129,7 @@ const flip = index % 2 === 1;
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
+            class="rounded-lg bg-accent-fill px-4 py-2 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
           >
             <span class="sr-only">{project.title}: </span>Live <span aria-hidden="true">↗</span>
           </a>
