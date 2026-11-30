@@ -25,7 +25,7 @@ export interface Project {
   /** repo / live links (null = not public) */
   repo: string | null;
   demo: string | null;
-  /** shown when there is no public link, e.g. "Private repo — walkthrough on request" */
+  /** one short line about where the project stands, shown next to the links */
   note?: string;
   /** poster image: shown until the clip plays, and the fallback if autoplay is off */
   cover: string;
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     status: "Live",
     repo: null,
     demo: "https://getnobe.com",
-    note: "Private repo",
+    note: "Live with a pilot client",
     cover: "/projects/nobe.jpg",
     video: "/projects/nobe.mp4",
   },
@@ -76,8 +76,8 @@ export const projects: Project[] = [
     role: "Product and direction, with close testing throughout.",
     status: "Proof of concept",
     repo: null, // the client's repo — not mine to link
-    demo: "https://yacht-intelligence-poc.vercel.app",
-    note: "Work in progress",
+    demo: null, // login-protected, so there is nothing public to link
+    note: "Work in progress. Private repo and login-protected, so there is no public demo.",
     cover: "/projects/bridgeopsx.jpg",
     video: "/projects/bridgeopsx.mp4",
   },
@@ -95,10 +95,10 @@ export const projects: Project[] = [
     ],
     role: "The brief was speed, so this one was built AI-first: a working version in about 20–30 hours with Claude Code, then 10–20 hours of bug fixes.",
     stack: ["Next.js 16", "TypeScript", "Go", "Neon Postgres", "Cloudflare R2", "hls.js", "ffmpeg", "Vercel"],
-    status: "Deployed (login required)",
+    status: "Live",
     repo: null,
     demo: null,
-    note: "Private repo and login-protected, so there is no public demo",
+    note: "Live for the client and integrated with NOBE. Private repo and login-protected, so there is no public demo.",
     cover: "/projects/nordics-cameras.jpg",
     video: "/projects/nordics-cameras.mp4",
   },
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     status: "Pre-launch",
     repo: null,
     demo: null,
-    note: "Private repo, not yet on the client's domain",
+    note: "Not yet on the client's domain",
     cover: "/projects/nordics-website.jpg",
     video: "/projects/nordics-website.mp4",
   },
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     status: "Store submission in progress",
     repo: null,
     demo: null,
-    note: "Private repo, not in the stores yet",
+    note: "Not in the stores yet",
     cover: "/projects/eggs.jpg",
     video: "/projects/eggs.mp4",
     orientation: "portrait",
