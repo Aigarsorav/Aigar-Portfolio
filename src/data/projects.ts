@@ -16,7 +16,7 @@ export interface Project {
   blurb: string;
   /** 2–3 concrete technical decisions or results (featured only) */
   highlights?: string[];
-  /** what I did vs. what the agents did (featured only) */
+  /** what I personally did on the project (featured only; leave out if unsure) */
   role?: string;
   /** tech tags */
   stack: string[];
@@ -27,12 +27,14 @@ export interface Project {
   demo: string | null;
   /** shown when there is no public link, e.g. "Private repo — walkthrough on request" */
   note?: string;
-  /** poster image, also the fallback if autoplay is off */
+  /** poster image: shown until the clip plays, and the fallback if autoplay is off */
   cover: string;
   /** short looping preview clip */
   video?: string;
   /** "portrait" = phone-shaped clip, shown in a phone frame */
   orientation?: "landscape" | "portrait";
+  /** small label over the card image, e.g. "Hand-written" */
+  badge?: string;
 }
 
 export const projects: Project[] = [
@@ -49,7 +51,7 @@ export const projects: Project[] = [
       "Second Brain says “I couldn't find that” instead of guessing, and its accuracy is measured on a hidden test set the builders never see.",
       "Codes, PINs and passwords are masked before any document text reaches an AI model.",
     ],
-    role: "Product owner: specs, rules, pricing, legal documents, pilots, deploys and store releases. Code written by Claude Code agents with reviewer and tester agents checking each change.",
+    role: "Product owner end to end: specs, access and AI rules, pricing, legal documents with a lawyer, pilots with real companies, deploys and store releases.",
     stack: ["Next.js 16", "React 19", "TypeScript", "Supabase Postgres", "pgvector", "OpenAI", "Claude", "Stripe", "Capacitor", "Vercel"],
     status: "Live",
     repo: null,
@@ -64,14 +66,14 @@ export const projects: Project[] = [
     title: "BridgeOpsX",
     tagline: "Turns a yacht crew's Telegram chat into a live dashboard for the bridge.",
     blurb:
-      "The operational picture on a yacht lives in a group chat. BridgeOpsX reads it with an LLM and shows who is aboard, where each tender is, what is due and what is broken, without anyone filling in a form.",
+      "The operational picture on a yacht lives in a group chat. BridgeOpsX reads it with an LLM and shows who is aboard, where each tender is, what is due and what is broken, without anyone filling in a form. A working proof of concept: accurate on the scenarios it was built against, less so on phrasings it has not seen.",
     highlights: [
       "The model advises, code decides: the LLM only classifies, and a deterministic reducer makes every state change, which makes it testable.",
       "One default setting (reasoning on) was silently dropping messages. Turning it down moved the acceptance score from 76.9% to 94.9% and the median from 44 s to 13 s.",
       "Audit trails are append-only through database triggers, so even application code can't rewrite them.",
     ],
-    role: "Product and direction. Code written by Claude Code agents. Honest status: a working proof of concept that is strongest on the scenarios it was tuned against.",
     stack: ["Next.js 16", "TypeScript", "Supabase", "Gemma", "Ollama", "Telegram Bot API", "Zod", "Vercel"],
+    role: "Product and direction, with close testing throughout.",
     status: "Proof of concept",
     repo: "https://github.com/yacht-intelligence/yacht-intellgigence-poc",
     demo: "https://yacht-intelligence-poc.vercel.app",
@@ -87,10 +89,10 @@ export const projects: Project[] = [
       "When a customer says an item was missing or damaged, staff used to hunt through NVR footage by hand. This tool links the order to the shipping-label print, the printer, the desk and its camera, then plays the moment back as a clip that can be trimmed and kept as evidence.",
     highlights: [
       "No shared ID exists, so the match is made by time alone across three clocks in three time zones, all stored as UTC.",
-      "A Go agent on the warehouse PC asks the NVR for only the needed minute: about 1.8 s instead of a 49 s full-segment download.",
+      "A Go agent on the warehouse PC asks the NVR for only the needed minute: about 1.8 s in a test, instead of a 49 s full-segment download.",
       "Progressive HLS upload over a slow line brings click-to-play to about 3 s in tests.",
     ],
-    role: "Product and direction, tested against a real warehouse setup. Code written by Claude Code agents.",
+    role: "The brief was speed, so this one was built AI-first: a working version in about 20–30 hours with Claude Code, then 10–20 hours of bug fixes.",
     stack: ["Next.js 16", "TypeScript", "Go", "Neon Postgres", "Cloudflare R2", "hls.js", "ffmpeg", "Vercel"],
     status: "Deployed (login required)",
     repo: null,
@@ -105,13 +107,13 @@ export const projects: Project[] = [
     title: "Nordics website",
     tagline: "A three-language marketing site a non-developer can edit.",
     blurb:
-      "A static site for an Estonian fulfilment company in Estonian, English and Russian, with a Git-based CMS so the client edits text without touching code. No database or server to maintain.",
+      "A static site for an Estonian fulfilment company in Estonian, English and Russian, with a Git-based CMS so the client can edit text without touching code. No database or server to maintain.",
     highlights: [
       "One template generates every page in all three languages, so translations can't drift apart.",
       "Hand-rolled GitHub OAuth proxy (about 70 lines) for the CMS login, with content kept as JSON in the repo.",
       "Content-hashed asset URLs fixed stale-CSS bugs, and the build fails if the noindex flag and header disagree.",
     ],
-    role: "Brief, product decisions and review of every round. Code written by Claude Code agents.",
+    role: "The brief and requirements, product decisions, assets, review of every round in the browser, and the deploy.",
     stack: ["Eleventy", "Nunjucks", "Decap CMS", "Vanilla JS", "Vercel"],
     status: "Pre-launch",
     repo: null,
@@ -128,11 +130,11 @@ export const projects: Project[] = [
     blurb:
       "Spin a slot machine or open an advent-calendar door and the app lands on one of 17 egg dishes, with step-by-step recipes and timers. Works fully offline in English, Estonian and Russian, with no backend or accounts.",
     highlights: [
-      "A fair randomizer that never repeats an egg and filters by allergies using the real recipe logic, not a second hand-kept list.",
+      "A fair randomizer that never lands on the same egg twice in a row and filters by allergies using the real recipe logic, not a second hand-kept list.",
       "Paid themes sit behind a purchase interface, and the debug-only owner mode is compiled out of release builds.",
       "Timer alerts that still fire with the app in the background. About 485 tests across 55 files.",
     ],
-    role: "Product idea, design direction, testing on an iOS simulator and a Samsung Galaxy A56, and the store release. Code written by Claude Code agents.",
+    role: "Product idea and scope, design direction, testing on an iOS simulator and a Samsung Galaxy A56, and the store release.",
     stack: ["Flutter", "Dart", "In-app purchases", "Local notifications", "ARB i18n"],
     status: "Store submission in progress",
     repo: null,
@@ -144,6 +146,21 @@ export const projects: Project[] = [
   },
 
   // ---------- earlier ----------
+  {
+    slug: "dating-app",
+    tier: "earlier",
+    title: "MatchMe",
+    tagline: "A dating app — smart matching, profiles and real-time chat.",
+    blurb:
+      "Written by hand, all of it. A matching algorithm pairs people on preferences, age, location and interests, then WebSocket chat with typing indicators and unread badges. React front end, Spring Boot API, Postgres, Docker.",
+    stack: ["TypeScript", "React", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+    status: "Source only",
+    repo: "https://github.com/Aigarsorav/Matchme",
+    demo: null,
+    cover: "/projects/matchme.jpg",
+    video: "/projects/matchme.mp4",
+    badge: "Hand-written",
+  },
   {
     slug: "webgame",
     tier: "earlier",
@@ -157,20 +174,6 @@ export const projects: Project[] = [
     demo: null,
     cover: "/projects/apple-rush.jpg",
     video: "/projects/apple-rush.mp4",
-  },
-  {
-    slug: "dating-app",
-    tier: "earlier",
-    title: "MatchMe",
-    tagline: "A dating app — smart matching, profiles and real-time chat.",
-    blurb:
-      "A matching algorithm pairs people on preferences, age, location and interests, then WebSocket chat with typing indicators and unread badges. React front end, Spring Boot API, Postgres, Docker.",
-    stack: ["TypeScript", "React", "Java", "Spring Boot", "PostgreSQL", "Docker"],
-    status: "Source only",
-    repo: "https://github.com/Aigarsorav/Matchme",
-    demo: null,
-    cover: "/projects/matchme.jpg",
-    video: "/projects/matchme.mp4",
   },
   {
     slug: "terramantes",
@@ -192,7 +195,7 @@ export const projects: Project[] = [
     title: "This site",
     tagline: "The one you're reading.",
     blurb:
-      "Hand-written components, no UI library. Static-first Astro with a single React island for the terminal, deployed on Vercel.",
+      "Custom components, no UI library. Static-first Astro with a single React island for the terminal, deployed on Vercel.",
     stack: ["Astro", "TypeScript", "Tailwind", "React", "Vercel"],
     status: "Live",
     repo: "https://github.com/Aigarsorav/Aigar-portfolio",

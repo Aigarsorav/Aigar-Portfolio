@@ -10,15 +10,17 @@ const num = String(index + 1).padStart(2, "0");
 const portrait = project.orientation === "portrait";
 // alternate the media side on desktop so the list has rhythm
 const flip = index % 2 === 1;
+// The clip sits on top of a lazy-loaded poster image: the image shows until the
+// clip starts (and stays if autoplay is off or reduced motion is on).
 ---
 
 <article
   id={project.slug}
-  class="scroll-mt-24 grid items-center gap-8 border-t border-line py-14 lg:gap-14 lg:grid-cols-12"
+  class="scroll-mt-24 grid gap-8 border-t border-line py-14 lg:gap-14 lg:grid-cols-12"
 >
-  <!-- media -->
+  <!-- media: on desktop it stays pinned under the nav while the text beside it scrolls -->
   <div class:list={["lg:col-span-7", flip && "lg:order-2"]}>
-    <div class="relative">
+    <div class="relative lg:sticky lg:top-24">
       <div
         class="pointer-events-none absolute -inset-4 rounded-3xl bg-accent/[0.06] blur-2xl"
         aria-hidden="true"
@@ -28,18 +30,26 @@ const flip = index % 2 === 1;
       {
         portrait ? (
           <div class="relative mx-auto w-[15rem] rounded-[2.2rem] border border-line bg-surface p-2 shadow-2xl shadow-black/50 sm:w-[17rem]">
-            <video
-              class="aspect-[780/1828] w-full rounded-[1.7rem] object-cover"
-              poster={project.cover}
-              muted
-              loop
-              playsinline
-              preload="none"
-              data-autoplay
-              aria-label={`${project.title} preview`}
-            >
-              <source src={project.video} type="video/mp4" />
-            </video>
+            <div class="relative aspect-[780/1828] w-full overflow-hidden rounded-[1.7rem]">
+              <img
+                src={project.cover}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <video
+                class="relative h-full w-full object-cover"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-autoplay
+                aria-label={`${project.title} preview`}
+              >
+                <source src={project.video} type="video/mp4" />
+              </video>
+            </div>
           </div>
         ) : (
           <div class="relative overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/50">
@@ -48,18 +58,26 @@ const flip = index % 2 === 1;
               <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
               <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
             </div>
-            <video
-              class="aspect-video w-full object-cover"
-              poster={project.cover}
-              muted
-              loop
-              playsinline
-              preload="none"
-              data-autoplay
-              aria-label={`${project.title} preview`}
-            >
-              <source src={project.video} type="video/mp4" />
-            </video>
+            <div class="relative aspect-video w-full">
+              <img
+                src={project.cover}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <video
+                class="relative h-full w-full object-cover"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-autoplay
+                aria-label={`${project.title} preview`}
+              >
+                <source src={project.video} type="video/mp4" />
+              </video>
+            </div>
           </div>
         )
       }
@@ -113,7 +131,7 @@ const flip = index % 2 === 1;
             rel="noopener noreferrer"
             class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
           >
-            Live ↗
+            <span class="sr-only">{project.title}: </span>Live <span aria-hidden="true">↗</span>
           </a>
         )
       }
@@ -125,7 +143,7 @@ const flip = index % 2 === 1;
             rel="noopener noreferrer"
             class="text-sm font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
           >
-            Source ↗
+            <span class="sr-only">{project.title}: </span>Source <span aria-hidden="true">↗</span>
           </a>
         )
       }

@@ -12,13 +12,13 @@ export const site = {
   role: "Full Stack web developer",
   location: "Tallinn, Estonia",
 
-  /** hero one-liner (locked in the gameplan) */
+  /** one-liner, printed by the terminal's `whoami` command */
   tagline:
-    "I build software people actually use — from a yacht bridge dashboard to a warehouse camera tool to an app that picks your eggs.",
+    "I build products end to end — from a yacht bridge dashboard to a warehouse camera tool to an app that picks your eggs.",
 
   /** one-sentence meta description for SEO/OG */
   description:
-    "Aigar Orav — Full Stack web developer based in Tallinn (KOOD/Jõhvi graduate). Operations tools, mobile apps, AI products and games, built with Claude Code agents.",
+    "Aigar Orav — Full Stack web developer based in Tallinn. Operations tools, AI products and mobile apps, from idea to working software.",
 
   email: "orav.aigar@gmail.com",
 

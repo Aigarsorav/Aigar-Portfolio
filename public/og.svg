@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Aigar Orav — I build things for the browser">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Aigar Orav — Full Stack web developer, Tallinn">
   <defs>
     <radialGradient id="glow" cx="50%" cy="0%" r="75%">
       <stop offset="0%" stop-color="#ffb703" stop-opacity="0.16"/>
@@ -18,10 +18,10 @@
   </g>
 
   <text x="96" y="320" font-family="Syne, Inter, sans-serif" font-size="92" font-weight="800" fill="#f5ede3">Aigar Orav</text>
-  <text x="98" y="386" font-family="'JetBrains Mono', monospace" font-size="30" fill="#ffb703">junior web developer · Jõhvi, Estonia</text>
+  <text x="98" y="386" font-family="'JetBrains Mono', monospace" font-size="30" fill="#ffb703">Full Stack web developer · Tallinn, Estonia</text>
 
-  <text x="96" y="486" font-family="Inter, sans-serif" font-size="40" font-weight="500" fill="#b6a596">I build things for the browser — from games</text>
-  <text x="96" y="540" font-family="Inter, sans-serif" font-size="40" font-weight="500" fill="#b6a596">to dating apps to this site you're on right now.</text>
+  <text x="96" y="486" font-family="Inter, sans-serif" font-size="40" font-weight="500" fill="#b6a596">I build products end to end: operations tools,</text>
+  <text x="96" y="540" font-family="Inter, sans-serif" font-size="40" font-weight="500" fill="#b6a596">AI products and mobile apps.</text>
 
-  <text x="1104" y="566" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="26" fill="#6f6357">aigarorav.dev</text>
+  <text x="1104" y="566" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="26" fill="#6f6357">aigarorav.ee</text>
 </svg>

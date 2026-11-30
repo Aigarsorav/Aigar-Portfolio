@@ -121,7 +121,7 @@ const isActive = (href: string) =>
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
-    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    toggle.addEventListener("click", () => setOpen(menu.hidden === true));
     // close after tapping a link
     menu.querySelectorAll("a").forEach((a) =>
       a.addEventListener("click", () => setOpen(false)),

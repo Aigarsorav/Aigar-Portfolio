@@ -2,6 +2,10 @@
 import { site } from "@/data/site";
 import { featured } from "@/data/projects";
 import Terminal from "@/components/Terminal.tsx";
+
+// Name split over two lines in the headline; the terminal only needs three fields.
+const [firstName, ...restOfName] = site.name.split(" ");
+const terminalProjects = featured.map(({ title, status, slug }) => ({ title, status, slug }));
 ---
 
 <section class="relative overflow-hidden">
@@ -25,15 +29,15 @@ import Terminal from "@/components/Terminal.tsx";
         </p>
 
         <h1 class="mt-6 text-5xl sm:text-7xl lg:text-8xl">
-          Aigar<br />Orav<span class="text-accent">.</span>
+          {firstName}{" "}<br />{restOfName.join(" ")}<span class="text-accent">.</span>
         </h1>
 
         <p class="mt-6 text-sm font-mono text-accent">{site.role}</p>
 
         <p class="mt-3 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-          I build software people actually use: <span class="text-ink">operations tools</span>,
+          I build products end to end: <span class="text-ink">operations tools</span>,
           <span class="text-ink">AI products</span> and
-          <span class="text-ink">mobile apps</span>, taken from idea to production.
+          <span class="text-ink">mobile apps</span>, from idea to working software.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -73,7 +77,7 @@ import Terminal from "@/components/Terminal.tsx";
           >
           </div>
           <div class="relative">
-            <Terminal client:visible />
+            <Terminal client:visible projects={terminalProjects} />
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ interface Props {
 const {
   title,
   description = site.description,
-  image = "/og.svg",
+  image = "/og.png",
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;

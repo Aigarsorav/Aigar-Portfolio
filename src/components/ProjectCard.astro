@@ -13,18 +13,27 @@ const { project } = Astro.props;
   <div class="relative aspect-[16/10] overflow-hidden border-b border-line/70 bg-surface-2/50">
     {
       project.video ? (
-        <video
-          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          poster={project.cover}
-          muted
-          loop
-          playsinline
-          preload="none"
-          data-autoplay
-          aria-label={`${project.title} preview`}
-        >
-          <source src={project.video} type="video/mp4" />
-        </video>
+        // lazy poster image underneath, clip on top (see CaseStudy.astro)
+        <div class="relative h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
+          <img
+            src={project.cover}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+          <video
+            class="relative h-full w-full object-cover"
+            muted
+            loop
+            playsinline
+            preload="none"
+            data-autoplay
+            aria-label={`${project.title} preview`}
+          >
+            <source src={project.video} type="video/mp4" />
+          </video>
+        </div>
       ) : (
         <img
           src={project.cover}
@@ -35,6 +44,13 @@ const { project } = Astro.props;
           height="500"
           class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
+      )
+    }
+    {
+      project.badge && (
+        <span class="absolute left-3 top-3 rounded-full border border-accent/50 bg-base/85 px-2.5 py-1 font-mono text-[11px] text-accent backdrop-blur">
+          {project.badge}
+        </span>
       )
     }
   </div>
@@ -57,7 +73,7 @@ const { project } = Astro.props;
             rel="noopener noreferrer"
             class="text-sm font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
           >
-            Live ↗
+            <span class="sr-only">{project.title}: </span>Live <span aria-hidden="true">↗</span>
           </a>
         )
       }
@@ -69,7 +85,7 @@ const { project } = Astro.props;
             rel="noopener noreferrer"
             class="text-sm font-medium text-muted underline-offset-4 hover:text-accent hover:underline"
           >
-            Source ↗
+            <span class="sr-only">{project.title}: </span>Source <span aria-hidden="true">↗</span>
           </a>
         )
       }

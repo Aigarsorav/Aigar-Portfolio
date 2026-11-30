@@ -8,7 +8,6 @@ import {
 } from "react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { site } from "../data/site";
-import { featured } from "../data/projects";
 
 /**
  * The signature interaction: a tiny terminal you can actually type into.
@@ -29,6 +28,13 @@ interface Line {
   href?: string;
 }
 type Out = Omit<Line, "id">;
+
+/** The few project fields the `projects` command prints (passed in from Hero.astro). */
+export interface TerminalProject {
+  title: string;
+  status: string;
+  slug: string;
+}
 
 const PROMPT = `${site.handle}@portfolio:~$`;
 
@@ -59,16 +65,9 @@ const commands: Record<string, Command> = {
     run: () => [
       out(`${site.name} — ${site.role.toLowerCase()}, ${site.location}.`),
       out("Tallinn-based, trained at KOOD/Jõhvi. TypeScript and Java/Spring Boot, plus Go and Dart."),
-      out("I direct Claude Code agents: I own the product, the rules and the testing."),
+      out("I build AI-assisted and own the spec, the rules and the testing."),
+      out("I can also do it by hand: MatchMe is hand-written, all of it."),
       out("full story →", "/about"),
-    ],
-  },
-  projects: {
-    desc: "what I've built",
-    run: () => [
-      ...featured.map((p, i) => out(`${i + 1}. ${p.title.padEnd(16)} — ${p.status.toLowerCase()}`, `/#${p.slug}`)),
-      out("+ earlier work: Apple Rush, MatchMe, Terramantes"),
-      out("see them →", "/#projects"),
     ],
   },
   contact: {
@@ -102,8 +101,24 @@ const BOOT: Out[] = [
 
 const VISIBLE_COMMANDS = ["help", "about", "projects", "contact", "whoami", "clear"] as const;
 
-export default function Terminal() {
+export default function Terminal({ projects }: { projects: TerminalProject[] }) {
   const reduce = useReducedMotion();
+
+  // `projects` is built from the prop; every other command is static (see above).
+  const allCommands = useMemo<Record<string, Command>>(
+    () => ({
+      ...commands,
+      projects: {
+        desc: "what I've built",
+        run: () => [
+          ...projects.map((p, i) => out(`${i + 1}. ${p.title}`, `/#${p.slug}`)),
+          out("+ earlier work: MatchMe, Apple Rush, Terramantes"),
+          out("see them →", "/#projects"),
+        ],
+      },
+    }),
+    [projects],
+  );
   const idRef = useRef(0);
   const nextId = () => ++idRef.current;
 
@@ -150,14 +165,14 @@ export default function Terminal() {
         setLines([]);
         return;
       }
-      const cmd = commands[name];
+      const cmd = allCommands[name];
       if (cmd) {
         push(cmd.run());
       } else {
         push([err(`command not found: ${name} — try 'help'`)]);
       }
     },
-    [push],
+    [push, allCommands],
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -234,7 +249,8 @@ export default function Terminal() {
                 </span>
               );
 
-            return reduce ? (
+            // Boot lines skip the fade-in so they are visible before the script loads.
+            return reduce || line.type === "system" ? (
               <div key={line.id} className="whitespace-pre-wrap break-words">
                 {content}
               </div>

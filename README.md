@@ -1,10 +1,10 @@
 # Aigar Orav — Portfolio
 
 Playful but disciplined. A static-first portfolio that doubles as a CV and a demo of
-what I build. Hand-written components (no UI library), one React island for the
-signature **interactive terminal**, tuned for Lighthouse 95+.
+what I build. Custom components (no UI library) and one React island for the
+signature **interactive terminal**.
 
-**Live:** https://aigarorav.dev _(after first deploy)_
+**Live:** https://aigarorav.ee
 
 ## Stack
 
@@ -35,53 +35,43 @@ Requires Node 18+ and pnpm.
 ```
 src/
   data/
-    site.ts        # name, links, email, tagline  ← edit your identity here
-    projects.ts    # the three featured projects   ← edit project content here
+    site.ts        # name, links, email, tagline  <- edit your identity here
+    projects.ts    # every project (featured + earlier)  <- edit project content here
   components/
     Terminal.tsx   # the signature interactive terminal (React island)
-    Hero.astro     Nav.astro     Footer.astro
-    ProjectCard.astro   SEO.astro
+    CaseStudy.astro     # a featured project: clip, highlights, stack, links
+    ProjectCard.astro   # a compact card for earlier work
+    Hero.astro     Nav.astro     Footer.astro     SEO.astro
   layouts/BaseLayout.astro
   pages/
-    index.astro    about.astro   uses.astro   404.astro
+    index.astro    about.astro   tools.astro   resume.astro   404.astro
   styles/global.css  # design tokens + base styles
+resume-src/        # editable source of the resume PDF (not served)
 public/
-  favicon.svg   og.svg
+  projects/        # poster image (.jpg) + short preview clip (.mp4) per project
+  resume.pdf       resume-page-1.jpg
+  favicon.svg      og.png (social share image; og.svg is its source)
 ```
 
-## Filling in the placeholders
+## Updating content
 
-Everything personal lives in two files — search for `TODO`:
-
-- **`src/data/site.ts`** — GitHub/LinkedIn URLs, optional Bluesky/X (set to `null` to hide).
-- **`src/data/projects.ts`** — for the **web game** and **dating app**: set `repo`, `demo`,
-  `cover` (a screenshot in `public/projects/…`), the `blurb`, and flip `status` to `"live"`.
-
-### Adding the playable game embed
-
-The web-game card reserves a `client:visible` island slot (see the `SLOT` comment in
-`src/components/ProjectCard.astro`). When the game is ready:
-
-1. Add `src/components/GameEmbed.tsx` (your game as a React component).
-2. Import it in `ProjectCard.astro` and replace the placeholder block with
-   `<GameEmbed client:visible />`.
+- **Add or edit a project:** `src/data/projects.ts`. Put a poster image and a short
+  muted clip in `public/projects/` and point `cover` / `video` at them.
+  `tier: "featured"` renders a full case study, `tier: "earlier"` a compact card.
+- **Name, email, links, location:** `src/data/site.ts`.
+- **Resume:** the source is `resume-src/resume.html` (needs the Poppins font installed).
+  Print it to `public/resume.pdf` (A4, no margins, no headers), then regenerate the page image:
+  `pdftoppm -jpeg -r 200 -scale-to-x 1655 -scale-to-y 2340 -jpegopt quality=88 public/resume.pdf public/resume-page`
 
 ## Deploy (Vercel + GitHub)
 
-```bash
-git init && git add -A && git commit -m "init portfolio"
-gh repo create aigarorav-portfolio --public --source=. --push   # or push manually
-```
-
-Then on [vercel.com](https://vercel.com): **New Project → import the repo**. Vercel
-auto-detects Astro (build `astro build`, output `dist/`). Every push to `main` redeploys.
-Add the custom domain `aigarorav.dev` under **Project → Settings → Domains**.
+The repo is connected to Vercel, which auto-detects Astro (build `astro build`, output
+`dist/`). Every push to `main` redeploys https://aigarorav.ee.
 
 ## Notes
 
 - **Performance:** home page ships only the terminal island; the rest is static HTML/CSS.
 - **Accessibility:** semantic landmarks, skip link, visible focus, `aria-live` terminal log,
   keyboard-navigable everything, honors `prefers-reduced-motion`.
-- **OG image:** `public/og.svg` works in-browser; for best social previews on
-  Twitter/LinkedIn, export a 1200×630 **PNG** (`og.png`) and update the default in
-  `src/components/SEO.astro`.
+- **OG image:** `public/og.png` (1200×630) is what social previews use. `og.svg` is the
+  editable source; re-export the PNG after changing it.
