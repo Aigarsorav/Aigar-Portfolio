@@ -73,7 +73,7 @@ export const projects: Project[] = [
     role: "Product and direction. Code written by Claude Code agents. Honest status: a working proof of concept that is strongest on the scenarios it was tuned against.",
     stack: ["Next.js 16", "TypeScript", "Supabase", "Gemma", "Ollama", "Telegram Bot API", "Zod", "Vercel"],
     status: "Proof of concept",
-    repo: null,
+    repo: "https://github.com/yacht-intelligence/yacht-intellgigence-poc",
     demo: "https://yacht-intelligence-poc.vercel.app",
     cover: "/projects/bridgeopsx.jpg",
     video: "/projects/bridgeopsx.mp4",
