@@ -14,11 +14,11 @@ export const site = {
 
   /** hero one-liner (locked in the gameplan) */
   tagline:
-    "I build things for the browser — from games to dating apps to this site you're on right now.",
+    "I build software people actually use — from a yacht bridge dashboard to a warehouse camera tool to an app that picks your eggs.",
 
   /** one-sentence meta description for SEO/OG */
   description:
-    "Aigar Orav — Full Stack web developer from KOOD/Jõhvi. I build playful things for the browser: games, a dating app, and this site.",
+    "Aigar Orav — Full Stack web developer from KOOD/Jõhvi. Operations tools, mobile apps, AI products and games, built with Claude Code agents.",
 
   email: "orav.aigar@gmail.com",
 

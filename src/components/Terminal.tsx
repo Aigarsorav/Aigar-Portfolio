@@ -8,6 +8,7 @@ import {
 } from "react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { site } from "../data/site";
+import { featured } from "../data/projects";
 
 /**
  * The signature interaction: a tiny terminal you can actually type into.
@@ -57,17 +58,16 @@ const commands: Record<string, Command> = {
     desc: "the short version of who I am",
     run: () => [
       out(`${site.name} — ${site.role.toLowerCase()}, ${site.location}.`),
-      out("from KOOD/Jõhvi. strongest in TypeScript; also Java, Python, learning PHP."),
-      out("I like building consumer focused products with personality — games, a dating app, this."),
+      out("from KOOD/Jõhvi. TypeScript first; also Java, Go and Dart in projects."),
+      out("I direct Claude Code agents: I own the product, the rules and the testing."),
       out("full story →", "/about"),
     ],
   },
   projects: {
     desc: "what I've built",
     run: () => [
-      out("1. the web game     — a browser game you can play right here"),
-      out("2. the dating app   — matching, profiles, chat"),
-      out("3. this site        — the one you're reading (meta)"),
+      ...featured.map((p, i) => out(`${i + 1}. ${p.title.padEnd(16)} — ${p.status.toLowerCase()}`, `/#${p.slug}`)),
+      out("+ earlier work: Apple Rush, MatchMe, Terramantes"),
       out("see them →", "/#projects"),
     ],
   },
@@ -96,7 +96,7 @@ const commands: Record<string, Command> = {
 };
 
 const BOOT: Out[] = [
-  { type: "system", text: `${site.name.toLowerCase().replace(/\s+/g, "-")}.dev — interactive shell` },
+  { type: "system", text: `${site.domain} — interactive shell` },
   { type: "system", text: "type 'help' to get started, or tap a command below." },
 ];
 

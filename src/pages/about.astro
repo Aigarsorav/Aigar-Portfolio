@@ -3,21 +3,22 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site } from "@/data/site";
 
 const languages = [
-  { name: "TypeScript", note: "strongest — what this site is built in" },
-  { name: "Java", note: "OOP foundations, backend exercises" },
-  { name: "Python", note: "scripting, the occasional tool" },
-  { name: "PHP", note: "currently learning" },
+  { name: "TypeScript", note: "strongest: Next.js, React, Astro, Node" },
+  { name: "Java", note: "Spring Boot (MatchMe)" },
+  { name: "Go", note: "Windows agent in Nordics Cameras" },
+  { name: "Dart / Flutter", note: "How To Make Eggs (iOS and Android)" },
+  { name: "SQL", note: "Postgres, row-level security, pgvector" },
 ];
 
 const cares = [
-  "Consumer products with personality — not another grey dashboard.",
-  "Code I'd be happy to open a year from now: clear over clever.",
-  "The browser as a platform — performance, accessibility, the small details.",
+  "Products for real people with real jobs — warehouses, yachts, small ops teams.",
+  "Rules that hold even when the AI is wrong: the model advises, code and the database decide.",
+  "Testing on real devices and with real users, then feeding corrections back.",
   "Shipping. A live thing beats a perfect plan.",
 ];
 ---
 
-<BaseLayout title="About" description={`About ${site.name} — junior web developer from KOOD/Jõhvi.`}>
+<BaseLayout title="About" description={`About ${site.name} — Full Stack web developer from KOOD/Jõhvi.`}>
   <section class="wrap max-w-3xl py-16 sm:py-24">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
       <img
@@ -39,21 +40,24 @@ const cares = [
       <p>
         I'm a Full Stack web developer from <span class="text-ink">KOOD/Jõhvi</span>,
         a peer-to-peer coding school in Estonia with no lectures and no
-        hand-holding — you learn by building and by reading other people's code.
-        That's shaped how I work: I'm comfortable being thrown at an unfamiliar
-        problem and figuring it out.
+        hand-holding. You learn by building and by reading other people's code.
       </p>
       <p>
-        I gravitate toward things real people touch. I've built a
-        <span class="text-ink">browser game</span> and a
-        <span class="text-ink">dating app</span> — products where the feel matters
-        as much as the function. This site is the third: hand-written, no UI
-        library, so every pixel is a decision I made.
+        Since then I've shipped a <span class="text-ink">multi-tenant team app</span>,
+        an <span class="text-ink">LLM dashboard for yacht crews</span>, a
+        <span class="text-ink">warehouse camera tool</span>, a
+        <span class="text-ink">three-language company site</span> and a
+        <span class="text-ink">mobile app</span>.
+      </p>
+      <p>
+        I'm upfront about how: I don't hand-write the code. I write the specs and the
+        rules, Claude Code agents build it, and I test, correct and ship it. The
+        product decisions and the quality bar are mine.
       </p>
     </div>
 
     <!-- languages -->
-    <h2 class="mt-14 text-2xl">Languages I work in</h2>
+    <h2 class="mt-14 text-2xl">Languages in my projects</h2>
     <ul class="mt-5 divide-y divide-line/70 border-y border-line/70">
       {
         languages.map((lang) => (

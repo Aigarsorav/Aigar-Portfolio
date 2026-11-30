@@ -42,5 +42,26 @@ const { title, description, image } = Astro.props;
     </main>
 
     <Footer />
+
+    <script>
+      // Lazy-play preview clips: play when scrolled into view, pause when out.
+      // preload="none" + poster means nothing downloads until needed.
+      // Reduced-motion users just keep the poster image.
+      const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (videos.length && !reduceMotion && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const v = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) v.play().catch(() => {});
+              else v.pause();
+            }
+          },
+          { threshold: 0.25 },
+        );
+        videos.forEach((v) => io.observe(v));
+      }
+    </script>
   </body>
 </html>

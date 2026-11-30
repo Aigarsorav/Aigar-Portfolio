@@ -1,94 +1,205 @@
 /**
- * The three featured projects.
+ * All projects. Two tiers:
+ *  - "featured"  -> full case-study rows on the home page (newest first)
+ *  - "earlier"   -> compact cards under "Earlier work"
  *
- *  1. webgame       -> SLOT: you supply the playable embed + assets
- *  2. dating-app    -> SLOT: you supply the demo/screenshots + links
- *  3. this-site     -> the portfolio itself, referenced meta-style (done)
- *
- * For the two SLOTs: fill in `repo`, `demo`, `cover`, and flip `status` to "live"
- * once the real demo exists. The Projects page already renders a clearly-marked
- * placeholder until you do.
+ * Edit this file to add or change a project. Every field is plain data.
  */
-
-export type ProjectStatus = "live" | "placeholder";
 
 export interface Project {
   slug: string;
+  tier: "featured" | "earlier";
   title: string;
   /** one-line hook */
   tagline: string;
-  /** what it is + what I actually built, 1–3 sentences */
+  /** what it is and the problem it solves, 1–3 sentences */
   blurb: string;
+  /** 2–3 concrete technical decisions or results (featured only) */
+  highlights?: string[];
+  /** what I did vs. what the agents did (featured only) */
+  role?: string;
   /** tech tags */
   stack: string[];
-  /** repo + live demo (null = not ready yet) */
+  /** short status label shown on the card, e.g. "Live", "Pre-launch" */
+  status: string;
+  /** repo / live links (null = not public) */
   repo: string | null;
   demo: string | null;
-  /** path to a screenshot in /public (null = show placeholder art); also used as the video poster */
-  cover: string | null;
-  /**
-   * path to a short looping preview video in /public, e.g. "/projects/apple-rush.mp4"
-   * (null = no video). Always pair it with `cover` — that image is the poster shown
-   * before the clip loads and if autoplay is blocked / reduced-motion is on.
-   */
-  video?: string | null;
-  /** "placeholder" renders the "demo coming" slot + a TODO note */
-  status: ProjectStatus;
-  /** the webgame gets a live React-island embed on its card */
-  embeddable?: boolean;
+  /** shown when there is no public link, e.g. "Private repo — walkthrough on request" */
+  note?: string;
+  /** poster image, also the fallback if autoplay is off */
+  cover: string;
+  /** short looping preview clip */
+  video?: string;
+  /** "portrait" = phone-shaped clip, shown in a phone frame */
+  orientation?: "landscape" | "portrait";
 }
 
 export const projects: Project[] = [
+  // ---------- featured ----------
+  {
+    slug: "nobe",
+    tier: "featured",
+    title: "NOBE",
+    tagline: "Chat, tasks and a company handbook that answers back — for small ops teams.",
+    blurb:
+      "Teams of 10–50 (rentals, warehouses, cleaning) run on a WhatsApp group and a folder of PDFs. NOBE puts the feed, chat and task board in one app, turns problems reported in chat into tasks, and answers handbook questions with a link to the source.",
+    highlights: [
+      "Company isolation lives in Postgres: 175 row-level-security policies, so a bug in a page can't leak another company's data.",
+      "Second Brain says “I couldn't find that” instead of guessing, and its accuracy is measured on a hidden test set the builders never see.",
+      "Codes, PINs and passwords are masked before any document text reaches an AI model.",
+    ],
+    role: "Product owner: specs, rules, pricing, legal documents, pilots, deploys and store releases. Code written by Claude Code agents with reviewer and tester agents checking each change.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase Postgres", "pgvector", "OpenAI", "Claude", "Stripe", "Capacitor", "Vercel"],
+    status: "Live",
+    repo: null,
+    demo: "https://getnobe.com",
+    note: "Private repo",
+    cover: "/projects/nobe.jpg",
+    video: "/projects/nobe.mp4",
+  },
+  {
+    slug: "bridgeopsx",
+    tier: "featured",
+    title: "BridgeOpsX",
+    tagline: "Turns a yacht crew's Telegram chat into a live dashboard for the bridge.",
+    blurb:
+      "The operational picture on a yacht lives in a group chat. BridgeOpsX reads it with an LLM and shows who is aboard, where each tender is, what is due and what is broken, without anyone filling in a form.",
+    highlights: [
+      "The model advises, code decides: the LLM only classifies, and a deterministic reducer makes every state change, which makes it testable.",
+      "One default setting (reasoning on) was silently dropping messages. Turning it down moved the acceptance score from 76.9% to 94.9% and the median from 44 s to 13 s.",
+      "Audit trails are append-only through database triggers, so even application code can't rewrite them.",
+    ],
+    role: "Product and direction. Code written by Claude Code agents. Honest status: a working proof of concept that is strongest on the scenarios it was tuned against.",
+    stack: ["Next.js 16", "TypeScript", "Supabase", "Gemma", "Ollama", "Telegram Bot API", "Zod", "Vercel"],
+    status: "Proof of concept",
+    repo: null,
+    demo: "https://yacht-intelligence-poc.vercel.app",
+    cover: "/projects/bridgeopsx.jpg",
+    video: "/projects/bridgeopsx.mp4",
+  },
+  {
+    slug: "nordics-cameras",
+    tier: "featured",
+    title: "Nordics Cameras",
+    tagline: "Type an order number, see the packing desk's camera footage.",
+    blurb:
+      "When a customer says an item was missing or damaged, staff used to hunt through NVR footage by hand. This tool links the order to the shipping-label print, the printer, the desk and its camera, then plays the moment back as a clip that can be trimmed and kept as evidence.",
+    highlights: [
+      "No shared ID exists, so the match is made by time alone across three clocks in three time zones, all stored as UTC.",
+      "A Go agent on the warehouse PC asks the NVR for only the needed minute: about 1.8 s instead of a 49 s full-segment download.",
+      "Progressive HLS upload over a slow line brings click-to-play to about 3 s in tests.",
+    ],
+    role: "Product and direction, tested against a real warehouse setup. Code written by Claude Code agents.",
+    stack: ["Next.js 16", "TypeScript", "Go", "Neon Postgres", "Cloudflare R2", "hls.js", "ffmpeg", "Vercel"],
+    status: "Deployed (login required)",
+    repo: null,
+    demo: null,
+    note: "Private repo and login-protected, so there is no public demo",
+    cover: "/projects/nordics-cameras.jpg",
+    video: "/projects/nordics-cameras.mp4",
+  },
+  {
+    slug: "nordics-website",
+    tier: "featured",
+    title: "Nordics website",
+    tagline: "A three-language marketing site a non-developer can edit.",
+    blurb:
+      "A static site for an Estonian fulfilment company in Estonian, English and Russian, with a Git-based CMS so the client edits text without touching code. No database or server to maintain.",
+    highlights: [
+      "One template generates every page in all three languages, so translations can't drift apart.",
+      "Hand-rolled GitHub OAuth proxy (about 70 lines) for the CMS login, with content kept as JSON in the repo.",
+      "Content-hashed asset URLs fixed stale-CSS bugs, and the build fails if the noindex flag and header disagree.",
+    ],
+    role: "Brief, product decisions and review of every round. Code written by Claude Code agents.",
+    stack: ["Eleventy", "Nunjucks", "Decap CMS", "Vanilla JS", "Vercel"],
+    status: "Pre-launch",
+    repo: null,
+    demo: null,
+    note: "Private repo, not yet on the client's domain",
+    cover: "/projects/nordics-website.jpg",
+    video: "/projects/nordics-website.mp4",
+  },
+  {
+    slug: "how-to-make-eggs",
+    tier: "featured",
+    title: "How To Make Eggs",
+    tagline: "A free iOS and Android app that picks an egg recipe for you.",
+    blurb:
+      "Spin a slot machine or open an advent-calendar door and the app lands on one of 17 egg dishes, with step-by-step recipes and timers. Works fully offline in English, Estonian and Russian, with no backend or accounts.",
+    highlights: [
+      "A fair randomizer that never repeats an egg and filters by allergies using the real recipe logic, not a second hand-kept list.",
+      "Paid themes sit behind a purchase interface, and the debug-only owner mode is compiled out of release builds.",
+      "Timer alerts that still fire with the app in the background. About 485 tests across 55 files.",
+    ],
+    role: "Product idea, design direction, testing on an iOS simulator and a Samsung Galaxy A56, and the store release. Code written by Claude Code agents.",
+    stack: ["Flutter", "Dart", "In-app purchases", "Local notifications", "ARB i18n"],
+    status: "Store submission in progress",
+    repo: null,
+    demo: null,
+    note: "Private repo, not in the stores yet",
+    cover: "/projects/eggs.jpg",
+    video: "/projects/eggs.mp4",
+    orientation: "portrait",
+  },
+
+  // ---------- earlier ----------
   {
     slug: "webgame",
+    tier: "earlier",
     title: "Apple Rush",
     tagline: "Real-time multiplayer browser game — race to collect apples.",
     blurb:
-      "Server-authoritative multiplayer on Node + Socket.IO: the server owns movement, collision, spawning and scoring so every session stays fair and in sync. Rendered entirely with the DOM and CSS transforms — no canvas. First to 10 apples wins.",
+      "Server-authoritative multiplayer on Node and Socket.IO: the server owns movement, collision, spawning and scoring. Rendered with the DOM and CSS transforms, no canvas.",
     stack: ["TypeScript", "Node.js", "Socket.IO", "Express", "Vite"],
+    status: "Source only",
     repo: "https://github.com/Aigarsorav/Apple-Rush",
-    demo: null, // no always-on demo: runs locally behind a Cloudflare Quick Tunnel that changes each run
-    cover: "/projects/apple-rush.jpg", // poster shown before the clip plays
-    video: "/projects/apple-rush.mp4", // looping in-view preview
-    status: "live",
-    embeddable: false, // multiplayer game needs a running server — show the looping preview + link instead
+    demo: null,
+    cover: "/projects/apple-rush.jpg",
+    video: "/projects/apple-rush.mp4",
   },
   {
     slug: "dating-app",
+    tier: "earlier",
     title: "MatchMe",
-    tagline: "A dating app — smart matching, profiles, and real-time chat.",
+    tagline: "A dating app — smart matching, profiles and real-time chat.",
     blurb:
-      "Full-stack dating app: a matching algorithm pairs people on gender preference, age, location and shared interests, then a WebSocket-powered chat — typing indicators, unread badges, live delivery — lets matches talk in real time. React front end, Spring Boot API, Dockerized with Postgres.",
+      "A matching algorithm pairs people on preferences, age, location and interests, then WebSocket chat with typing indicators and unread badges. React front end, Spring Boot API, Postgres, Docker.",
     stack: ["TypeScript", "React", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+    status: "Source only",
     repo: "https://github.com/Aigarsorav/Matchme",
-    demo: null, // no always-on demo — runs locally via Docker
+    demo: null,
     cover: "/projects/matchme.jpg",
     video: "/projects/matchme.mp4",
-    status: "live",
   },
   {
     slug: "terramantes",
+    tier: "earlier",
     title: "Terramantes",
     tagline: "An online store for Italian gourmet foods.",
     blurb:
-      "A full e-commerce storefront — browsable catalog with category navigation, a price-range filter, sortable results, quick-view and add-to-cart across 40+ products with size/variant options. Built and themed end to end.",
-    stack: ["WordPress", "WooCommerce", "PHP", "JavaScript"], // inferred from the screenshot — correct if you built it differently
-    repo: null, // no public source for this one
-    demo: "https://terramantes.ee", // the live store
+      "A full storefront with category navigation, price filter, sorting, quick-view and add-to-cart across 40+ products with variants.",
+    stack: ["WordPress", "WooCommerce", "PHP", "JavaScript"],
+    status: "Live",
+    repo: null,
+    demo: "https://terramantes.ee",
     cover: "/projects/terramantes.jpg",
     video: "/projects/terramantes.mp4",
-    status: "live",
   },
   {
     slug: "this-site",
-    title: "This Site",
-    tagline: "The one you're reading — referenced meta-style.",
+    tier: "earlier",
+    title: "This site",
+    tagline: "The one you're reading.",
     blurb:
-      "Built from scratch with hand-written components (no UI library) so the design is mine. Static-first Astro that ships near-zero JS, with a single React island for the interactive terminal. Type-safe end to end, Lighthouse-tuned, deployed on Vercel.",
+      "Hand-written components, no UI library. Static-first Astro with a single React island for the terminal, deployed on Vercel.",
     stack: ["Astro", "TypeScript", "Tailwind", "React", "Vercel"],
+    status: "Live",
     repo: "https://github.com/Aigarsorav/Aigar-portfolio",
-    demo: null, // it's the page you're already on — no separate "live demo" link needed
+    demo: null,
     cover: "/projects/thispage.jpg",
-    status: "live",
   },
 ];
+
+export const featured = projects.filter((p) => p.tier === "featured");
+export const earlier = projects.filter((p) => p.tier === "earlier");
