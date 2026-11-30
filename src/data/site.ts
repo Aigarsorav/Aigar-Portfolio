@@ -10,7 +10,7 @@ export const site = {
   url: "https://aigarorav.ee",
 
   role: "Full Stack web developer",
-  location: "Jõhvi, Estonia",
+  location: "Tallinn, Estonia",
 
   /** hero one-liner (locked in the gameplan) */
   tagline:
@@ -18,7 +18,7 @@ export const site = {
 
   /** one-sentence meta description for SEO/OG */
   description:
-    "Aigar Orav — Full Stack web developer from KOOD/Jõhvi. Operations tools, mobile apps, AI products and games, built with Claude Code agents.",
+    "Aigar Orav — Full Stack web developer based in Tallinn (KOOD/Jõhvi graduate). Operations tools, mobile apps, AI products and games, built with Claude Code agents.",
 
   email: "orav.aigar@gmail.com",
 

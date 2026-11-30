@@ -58,7 +58,7 @@ const commands: Record<string, Command> = {
     desc: "the short version of who I am",
     run: () => [
       out(`${site.name} — ${site.role.toLowerCase()}, ${site.location}.`),
-      out("from KOOD/Jõhvi. TypeScript first; also Java, Go and Dart in projects."),
+      out("Tallinn-based, trained at KOOD/Jõhvi. TypeScript and Java/Spring Boot, plus Go and Dart."),
       out("I direct Claude Code agents: I own the product, the rules and the testing."),
       out("full story →", "/about"),
     ],
