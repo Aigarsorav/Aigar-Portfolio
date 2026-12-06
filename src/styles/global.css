@@ -83,6 +83,9 @@
   html[data-theme="light"] .theme-icon-moon { display: block; }
 
   html {
+    /* the page's own background, resolved here so it stays the page colour even
+       inside a data-theme="dark" block (the hero fades into it) */
+    --page-bg: var(--color-base);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
