@@ -1,0 +1,7 @@
+{
+  "name": "aigarorav-e2e",
+  "private": true,
+  "description": "End-to-end tests: serve the built site and click through it in headless Chromium.",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.65.2" }
+}

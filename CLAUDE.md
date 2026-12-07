@@ -83,6 +83,7 @@ this guide describes the site as it is now.
 ## Workflow
 
 1. Work on a branch and push it. Vercel builds a preview for every push.
-2. Before pushing: `pnpm build` and `pnpm check` must pass (0 errors), and check the
-   pages in both themes on desktop and mobile widths.
+2. Before pushing: `./check.sh` must pass (type check, build, and the Playwright e2e tests
+   in `tests/e2e/`, desktop and phone), and check the pages in both themes on desktop and
+   mobile widths.
 3. **Merge to `main` only when Aigar says so** — `main` deploys straight to aigarorav.ee.

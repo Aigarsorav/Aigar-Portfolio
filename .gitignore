@@ -27,3 +27,7 @@ pnpm-debug.log*
 
 # stray plan files
 *-goofy-kernighan.md
+
+# e2e test output
+test-results/
+playwright-report/
