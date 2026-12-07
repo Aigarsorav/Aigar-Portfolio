@@ -79,7 +79,7 @@ const PORTRAIT = "(orientation: portrait)";
     <div class="wrap pt-28 pb-32 sm:pt-32 lg:min-h-[100svh] lg:pb-40">
       <div class="max-w-[34rem]">
         <!-- intro: fills the first screen on phones, above the figure -->
-        <div class="reveal flex min-h-[calc(100svh-9rem)] flex-col sm:min-h-[calc(100svh-10rem)] lg:min-h-0">
+        <div class="hero-intro reveal flex min-h-[calc(100svh-9rem)] flex-col sm:min-h-[calc(100svh-10rem)] lg:min-h-0">
           <p class="chip hero-glass self-start">
             <span class="relative flex h-2 w-2">
               <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-fill/60"></span>
@@ -165,7 +165,7 @@ const PORTRAIT = "(orientation: portrait)";
   /* darker behind the text column, open over the figure */
   .hero-scrim {
     background:
-      linear-gradient(90deg, rgb(6 11 9 / 0.9) 0%, rgb(6 11 9 / 0.82) 42%, rgb(6 11 9 / 0.1) 64%),
+      linear-gradient(90deg, rgb(6 11 9 / 0.6) 0%, rgb(6 11 9 / 0.52) 40%, rgb(6 11 9 / 0.06) 66%),
       linear-gradient(180deg, rgb(6 11 9 / 0.35) 0%, rgb(6 11 9 / 0) 30%);
   }
   @media (orientation: portrait) {
@@ -189,6 +189,21 @@ const PORTRAIT = "(orientation: portrait)";
      loads and the section grows: no layout shift */
   .hero-fade {
     background: linear-gradient(180deg, transparent calc(100% - 10rem), var(--page-bg));
+  }
+
+  /* a soft shade right behind the intro text, so the rest of the water can
+     stay bright while the copy keeps its contrast */
+  .hero-intro { position: relative; isolation: isolate; }
+  /* desktop only: phones already have a top-down shade */
+  @media (max-width: 1023.98px) { .hero-intro::before { display: none; } }
+  .hero-intro::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -9rem -10rem -10rem -9rem;
+    /* closest-side keeps the ellipse inside the box, so it has no hard edges */
+    background: radial-gradient(closest-side, rgb(6 11 9 / 0.62) 0%, rgb(6 11 9 / 0.56) 62%, transparent 100%);
+    pointer-events: none;
   }
 
   /* copy over the clip: a light grey that holds up on the bright water */
