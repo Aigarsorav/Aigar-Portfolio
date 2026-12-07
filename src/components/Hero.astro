@@ -13,27 +13,32 @@ const PORTRAIT = "(orientation: portrait)";
 ---
 
 <!--
-  Hero: a starry night clip behind the intro and the terminal.
+  Hero: a waterfall clip behind the intro and the terminal.
   - The poster is a real <img>: it is the first paint, the no-JS state and the
     reduced-motion state. The <video> has no source in the HTML; a small script
     adds the matching one after the page has loaded, then fades it in once it plays.
   - The stage is always dark, like the terminal, in both themes.
-  - The figure in the clip stands lower right (desktop) / lower centre (phone),
+  - The figure in the clip crouches centre-right (desktop) / lower centre (phone),
     so all content sits in a narrow left column.
-  - -mt-16 pulls the hero up under the sticky nav, so the sky starts at the top.
+  - -mt-16 pulls the hero up under the sticky nav, so the clip starts at the top.
 -->
-<section class="relative -mt-16 [--hero-night:#070c22]">
+<section class="relative -mt-16 [--hero-ground:#0a110e]">
   <!--
-    background: night colour under the whole section. The clip fills one
-    screen on phones (the terminal then sits on plain night below it) and the
+    background: a deep forest tone under the whole section. The clip fills one
+    screen on phones (the terminal then sits on the plain dark tone below it) and the
     whole section on desktop.
   -->
-  <div class="hero-night pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div class="hero-ground pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
   <div class="absolute inset-x-0 top-0 h-[100svh] overflow-hidden lg:h-full">
     <picture>
-      <source media={PORTRAIT} srcset="/hero/stars-mobile.jpg" width="1080" height="1920" />
+      <!--
+        Phones always get the 720px poster: it is only on screen until the
+        720p clip starts. Poster and clip share a resolution on purpose: if the
+        clip were sharper, Chrome would count it as the page's main paint.
+      -->
+      <source media={PORTRAIT} srcset="/hero/waterfall-mobile-720.jpg" width="720" height="1280" />
       <img
-        src="/hero/stars-desktop.jpg"
+        src="/hero/waterfall-desktop.jpg"
         width="1920"
         height="1080"
         alt=""
@@ -44,8 +49,8 @@ const PORTRAIT = "(orientation: portrait)";
     <video
       class="hero-media hero-video"
       data-hero-video
-      data-portrait-src="/hero/stars-mobile.mp4"
-      data-landscape-src="/hero/stars-desktop.mp4"
+      data-portrait-src="/hero/waterfall-mobile.mp4"
+      data-landscape-src="/hero/waterfall-desktop.mp4"
       data-portrait-query={PORTRAIT}
       muted
       loop
@@ -55,16 +60,16 @@ const PORTRAIT = "(orientation: portrait)";
       tabindex="-1"
     >
     </video>
-    <!-- scrim: darken behind the text; phones: the clip melts into the night below -->
+    <!-- scrim: darken behind the text; phones: the clip melts into the dark tone below -->
     <div class="hero-scrim absolute inset-0"></div>
     <div class="hero-melt absolute inset-x-0 bottom-0 h-32 lg:hidden"></div>
   </div>
-    <!-- soft fade from the night into the page (dark or light theme) -->
-    <div class="hero-fade absolute inset-x-0 bottom-0 h-40"></div>
+    <!-- soft fade from the hero into the page (dark or light theme) -->
+    <div class="hero-fade absolute inset-0"></div>
   </div>
 
   <div data-theme="dark" class="relative bg-transparent">
-    <div class="wrap pt-28 pb-32 sm:pt-32 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-40">
+    <div class="wrap pt-28 pb-32 sm:pt-32 lg:min-h-[100svh] lg:pb-40">
       <div class="max-w-[34rem]">
         <!-- intro: fills the first screen on phones, above the figure -->
         <div class="reveal flex min-h-[calc(100svh-9rem)] flex-col sm:min-h-[calc(100svh-10rem)] lg:min-h-0">
@@ -133,13 +138,14 @@ const PORTRAIT = "(orientation: portrait)";
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* keep the figure (lower right) in frame when the stage gets cropped */
-    object-position: 72% 50%;
+    /* the stage is taller than 16:9 on desktop, so the clip gets cropped at the
+       sides; anchoring left pushes the figure right, clear of the text column */
+    object-position: 0% 50%;
   }
   @media (orientation: portrait) {
-    /* phone clip: figure is lower centre-right. Anchor to the bottom so any
-       crop takes sky from the top, never the figure's head or feet. */
-    .hero-media { object-position: 60% 100%; }
+    /* phone clip: figure is lower centre. Anchor to the bottom so any crop
+       takes water from the top, never the figure. */
+    .hero-media { object-position: 50% 100%; }
   }
 
   /* the clip fades in over the poster once it actually plays */
@@ -152,45 +158,48 @@ const PORTRAIT = "(orientation: portrait)";
   /* darker behind the text column, open over the figure */
   .hero-scrim {
     background:
-      linear-gradient(90deg, rgb(4 8 24 / 0.72) 0%, rgb(4 8 24 / 0.5) 38%, rgb(4 8 24 / 0) 64%),
-      linear-gradient(180deg, rgb(4 8 24 / 0.35) 0%, rgb(4 8 24 / 0) 30%);
+      linear-gradient(90deg, rgb(6 11 9 / 0.9) 0%, rgb(6 11 9 / 0.82) 42%, rgb(6 11 9 / 0.1) 64%),
+      linear-gradient(180deg, rgb(6 11 9 / 0.35) 0%, rgb(6 11 9 / 0) 30%);
   }
   @media (orientation: portrait) {
     .hero-scrim {
       background: linear-gradient(
         180deg,
-        rgb(4 8 24 / 0.7) 0%,
-        rgb(4 8 24 / 0.55) 45%,
-        rgb(4 8 24 / 0.1) 75%,
-        rgb(4 8 24 / 0) 100%
+        rgb(6 11 9 / 0.86) 0%,
+        rgb(6 11 9 / 0.8) 52%,
+        rgb(6 11 9 / 0.7) 64%,
+        rgb(6 11 9 / 0.1) 82%,
+        rgb(6 11 9 / 0) 100%
       );
     }
   }
 
-  .hero-night { background: var(--hero-night); }
-  .hero-melt { background: linear-gradient(180deg, transparent, var(--hero-night)); }
+  .hero-ground { background: var(--hero-ground); }
+  .hero-melt { background: linear-gradient(180deg, transparent, var(--hero-ground)); }
 
   /* soft fade into the page background (dark or light theme) */
+  /* full-size layer (not a bottom strip) so it never "moves" while the page
+     loads and the section grows: no layout shift */
   .hero-fade {
-    background: linear-gradient(180deg, transparent, var(--page-bg));
+    background: linear-gradient(180deg, transparent calc(100% - 10rem), var(--page-bg));
   }
 
-  /* copy on the night sky: a cool light grey instead of the page's --color-muted */
-  .hero-soft { color: rgb(226 230 242 / 0.88); }
-  .hero-title { text-shadow: 0 2px 24px rgb(4 8 24 / 0.45); }
+  /* copy over the clip: a light grey that holds up on the bright water */
+  .hero-soft { color: rgb(228 234 229 / 0.88); }
+  .hero-title { text-shadow: 0 2px 24px rgb(6 11 9 / 0.45); }
 
   /* frosted glass for the chip and the secondary button */
   .hero-glass {
     color: rgb(236 239 248);
     border: 1px solid rgb(255 255 255 / 0.22);
-    background: rgb(8 12 32 / 0.4);
+    background: rgb(8 14 11 / 0.4);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
 </style>
 
 <script>
-  // Adds the matching clip after the page has loaded (so it never competes with
+  // Adds the matching clip shortly after the page has loaded (so it never competes with
   // the poster for first paint) and plays it only while the hero is on screen.
   // Reduced-motion users keep the poster.
   const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
@@ -229,7 +238,11 @@ const PORTRAIT = "(orientation: portrait)";
       }).observe(video);
     }
 
-    if (document.readyState === "complete") load();
-    else window.addEventListener("load", load, { once: true });
+    // wait a moment after load: the 1 MB clip should not share a slow
+    // connection with the poster, fonts and the terminal
+    const START_DELAY_MS = 1200;
+    const later = () => window.setTimeout(load, START_DELAY_MS);
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
   }
 </script>

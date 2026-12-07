@@ -11,24 +11,24 @@
   Change a value here and it propagates everywhere.
 */
 @theme {
-  /* deep midnight that continues the hero sky, never pure black */
-  --color-base: #0b1020;
-  --color-surface: #111831;
-  --color-surface-2: #18213f;
-  --color-line: #252f4d;
+  /* deep forest slate that continues the hero, never pure black */
+  --color-base: #0c1210;
+  --color-surface: #121a17;
+  --color-surface-2: #19231f;
+  --color-line: #26332d;
 
-  /* cool off-white ink */
-  --color-ink: #eef1f8;
-  --color-muted: #a3acc4;
+  /* soft off-white ink */
+  --color-ink: #eef2ee;
+  --color-muted: #a8b6ad;
 
   /* the one bold accent */
   --color-accent: #ffb703; /* accent text, borders, links */
   --color-accent-soft: #ffce5c;
   --color-accent-fill: #ffb703; /* solid amber fills (buttons, logo) — same in both themes */
-  --color-accent-ink: #0b1020; /* text that sits ON the amber fill */
+  --color-accent-ink: #0c1210; /* text that sits ON the amber fill */
 
-  /* the blue of the night sky: page glow and the glow behind headings */
-  --color-glow: #3d5bd9;
+  /* moss green from the hero: page glow and the glow behind headings */
+  --color-glow: #3f8a62;
 
   /* error text (terminal) and the tint of drop shadows */
   --color-danger: #ff8f7a;
@@ -52,33 +52,32 @@
   */
   [data-theme="light"] {
     color-scheme: light;
-    --color-base: #f5f6fa;
-    --color-surface: #eaedf5;
-    --color-surface-2: #dfe4ef;
-    --color-line: #cfd5e3;
-    --color-ink: #141a2c;
-    --color-muted: #4b546d;
+    --color-base: #f4f6f2;
+    --color-surface: #e9eee8;
+    --color-surface-2: #dde5dc;
+    --color-line: #cbd6cb;
+    --color-ink: #121a16;
+    --color-muted: #4a5a50;
     /* amber text is unreadable on a light page, so text/borders go darker */
     --color-accent: #9a4a00;
     --color-accent-soft: #b86200;
     --color-danger: #b3261e;
-    --color-shade: #2a3556;
-    --color-glow: #8fa3e8;
-    --star-opacity: 0;
+    --color-shade: #27382e;
+    --color-glow: #8fbf9f;
   }
   [data-theme="dark"] {
     color-scheme: dark;
-    --color-base: #0b1020;
-    --color-surface: #111831;
-    --color-surface-2: #18213f;
-    --color-line: #252f4d;
-    --color-ink: #eef1f8;
-    --color-muted: #a3acc4;
+    --color-base: #0c1210;
+    --color-surface: #121a17;
+    --color-surface-2: #19231f;
+    --color-line: #26332d;
+    --color-ink: #eef2ee;
+    --color-muted: #a8b6ad;
     --color-accent: #ffb703;
     --color-accent-soft: #ffce5c;
     --color-danger: #ff8f7a;
     --color-shade: #000000;
-    --color-glow: #3d5bd9;
+    --color-glow: #3f8a62;
   }
   /* a themed element sets its own text colour instead of inheriting the page's */
   [data-theme] { color: var(--color-ink); }
@@ -87,8 +86,6 @@
   .theme-icon-moon { display: none; }
   html[data-theme="light"] .theme-icon-sun { display: none; }
   html[data-theme="light"] .theme-icon-moon { display: block; }
-
-  :root { --star-opacity: 0.55; }
 
   html {
     /* the page's own background, resolved here so it stays the page colour even
@@ -105,45 +102,13 @@
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    /* night-sky depth: a faint blue glow at the top of the page */
+    /* depth: a faint moss glow at the top of the page */
     background-image: radial-gradient(
       70rem 45rem at 50% -10%,
       color-mix(in oklab, var(--color-glow) 18%, transparent),
       transparent 70%
     );
     background-attachment: fixed;
-  }
-
-  /*
-    Sparse starfield behind the whole page: a few tiny dots in two large tiles
-    (so the pattern doesn't visibly repeat). The second layer twinkles very
-    slowly; reduced-motion users get it still. Hidden in the light theme.
-  */
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: var(--star-opacity);
-  }
-  body::before {
-    background-image:
-      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 37% 72%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 64% 31%, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 81% 84%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 93% 9%, #fff 50%, transparent 51%);
-    background-size: 640px 560px;
-  }
-  body::after {
-    background-image:
-      radial-gradient(1.5px 1.5px at 22% 47%, #dfe6ff 50%, transparent 51%),
-      radial-gradient(1px 1px at 58% 88%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 76% 23%, #ffe7a8 50%, transparent 51%);
-    background-size: 910px 780px;
-    animation: twinkle 7s ease-in-out infinite alternate;
   }
 
   h1, h2, h3, h4 {
@@ -217,7 +182,7 @@
     -webkit-backdrop-filter: blur(10px);
   }
 
-  /* a faint blue glow behind a section heading */
+  /* a faint moss glow behind a section heading */
   .glow-heading { position: relative; isolation: isolate; }
   .glow-heading::before {
     content: "";
@@ -248,11 +213,6 @@
     animation: reveal-up 0.6s var(--ease-out-soft) forwards;
     animation-delay: var(--d, 0ms);
   }
-}
-
-@keyframes twinkle {
-  from { opacity: calc(var(--star-opacity) * 0.35); }
-  to { opacity: var(--star-opacity); }
 }
 
 @keyframes term-blink {
