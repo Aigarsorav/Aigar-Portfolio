@@ -79,7 +79,7 @@ const PORTRAIT = "(orientation: portrait)";
     <div class="wrap pt-28 pb-32 sm:pt-32 lg:min-h-[100svh] lg:pb-40">
       <div class="max-w-[34rem]">
         <!-- intro: fills the first screen on phones, above the figure -->
-        <div class="hero-intro reveal flex min-h-[calc(100svh-9rem)] flex-col sm:min-h-[calc(100svh-10rem)] lg:min-h-0">
+        <div class="reveal flex min-h-[calc(100svh-9rem)] flex-col sm:min-h-[calc(100svh-10rem)] lg:min-h-0">
           <p class="chip hero-glass self-start">
             <span class="relative flex h-2 w-2">
               <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-fill/60"></span>
@@ -92,9 +92,9 @@ const PORTRAIT = "(orientation: portrait)";
             {firstName}{" "}<br />{restOfName.join(" ")}<span class="text-accent-fill">.</span>
           </h1>
 
-          <p class="mt-5 text-sm font-mono text-accent">{site.role}</p>
+          <p class="hero-copy mt-5 text-sm font-mono text-accent">{site.role}</p>
 
-          <p class="hero-soft mt-3 text-lg leading-relaxed sm:text-xl">
+          <p class="hero-soft hero-copy mt-3 text-lg leading-relaxed sm:text-xl">
             I build products end to end: <span class="text-ink">operations tools</span>,
             <span class="text-ink">AI products</span> and
             <span class="text-ink">mobile apps</span>, from idea to working software.
@@ -116,7 +116,7 @@ const PORTRAIT = "(orientation: portrait)";
           </div>
 
           <!-- quick jump list to the featured projects -->
-          <ul class="hero-soft mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+          <ul class="hero-soft hero-copy mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
             {
               featured.map((p) => (
                 <li>
@@ -162,11 +162,10 @@ const PORTRAIT = "(orientation: portrait)";
   }
   .hero-video.is-playing { opacity: 1; }
 
-  /* darker behind the text column, open over the figure */
+  /* one even, light tone over the whole picture (text gets its own shadow) */
   .hero-scrim {
     background:
-      linear-gradient(90deg, rgb(6 11 9 / 0.6) 0%, rgb(6 11 9 / 0.52) 40%, rgb(6 11 9 / 0.06) 66%),
-      linear-gradient(180deg, rgb(6 11 9 / 0.35) 0%, rgb(6 11 9 / 0) 30%);
+      linear-gradient(90deg, rgb(6 11 9 / 0.42) 0%, rgb(6 11 9 / 0.32) 50%, rgb(6 11 9 / 0.22) 100%);
   }
   @media (orientation: portrait) {
     .hero-scrim {
@@ -191,24 +190,11 @@ const PORTRAIT = "(orientation: portrait)";
     background: linear-gradient(180deg, transparent calc(100% - 10rem), var(--page-bg));
   }
 
-  /* a soft shade right behind the intro text, so the rest of the water can
-     stay bright while the copy keeps its contrast */
-  .hero-intro { position: relative; isolation: isolate; }
-  /* desktop only: phones already have a top-down shade */
-  @media (max-width: 1023.98px) { .hero-intro::before { display: none; } }
-  .hero-intro::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -9rem -10rem -10rem -9rem;
-    /* closest-side keeps the ellipse inside the box, so it has no hard edges */
-    background: radial-gradient(closest-side, rgb(6 11 9 / 0.62) 0%, rgb(6 11 9 / 0.56) 62%, transparent 100%);
-    pointer-events: none;
-  }
-
   /* copy over the clip: a light grey that holds up on the bright water */
   .hero-soft { color: rgb(228 234 229 / 0.88); }
-  .hero-title { text-shadow: 0 2px 24px rgb(6 11 9 / 0.45); }
+  /* the picture behind is kept bright, so the copy carries a soft dark halo */
+  .hero-title { text-shadow: 0 2px 28px rgb(0 0 0 / 0.6), 0 0 3px rgb(0 0 0 / 0.35); }
+  .hero-copy { text-shadow: 0 1px 14px rgb(0 0 0 / 0.85), 0 0 3px rgb(0 0 0 / 0.7); }
 
   /* frosted glass for the chip and the secondary button */
   .hero-glass {
