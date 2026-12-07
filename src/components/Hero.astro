@@ -22,12 +22,14 @@ const PORTRAIT = "(orientation: portrait)";
     so all content sits in a narrow left column.
   - -mt-16 pulls the hero up under the sticky nav, so the sky starts at the top.
 -->
-<section class="relative -mt-16">
-  <!-- background stage: one screen tall on phones, the whole section on desktop -->
-  <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden bg-[#060b24] lg:h-full"
-    aria-hidden="true"
-  >
+<section class="relative -mt-16 [--hero-night:#070c22]">
+  <!--
+    background: night colour under the whole section. The clip fills one
+    screen on phones (the terminal then sits on plain night below it) and the
+    whole section on desktop.
+  -->
+  <div class="hero-night pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div class="absolute inset-x-0 top-0 h-[100svh] overflow-hidden lg:h-full">
     <picture>
       <source media={PORTRAIT} srcset="/hero/stars-mobile.jpg" width="1080" height="1920" />
       <img
@@ -53,13 +55,16 @@ const PORTRAIT = "(orientation: portrait)";
       tabindex="-1"
     >
     </video>
-    <!-- scrims: darken behind the text, then fade into the page below -->
+    <!-- scrim: darken behind the text; phones: the clip melts into the night below -->
     <div class="hero-scrim absolute inset-0"></div>
+    <div class="hero-melt absolute inset-x-0 bottom-0 h-32 lg:hidden"></div>
+  </div>
+    <!-- soft fade from the night into the page (dark or light theme) -->
     <div class="hero-fade absolute inset-x-0 bottom-0 h-40"></div>
   </div>
 
   <div data-theme="dark" class="relative bg-transparent">
-    <div class="wrap pt-28 pb-10 sm:pt-32 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-24">
+    <div class="wrap pt-28 pb-32 sm:pt-32 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-40">
       <div class="max-w-[34rem]">
         <!-- intro: fills the first screen on phones, above the figure -->
         <div class="reveal flex min-h-[calc(100svh-9rem)] flex-col sm:min-h-[calc(100svh-10rem)] lg:min-h-0">
@@ -161,6 +166,9 @@ const PORTRAIT = "(orientation: portrait)";
       );
     }
   }
+
+  .hero-night { background: var(--hero-night); }
+  .hero-melt { background: linear-gradient(180deg, transparent, var(--hero-night)); }
 
   /* soft fade into the page background (dark or light theme) */
   .hero-fade {

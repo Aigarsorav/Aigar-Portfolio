@@ -16,7 +16,8 @@ this guide describes the site as it is now.
 | **Display font** | **Syne** (headers) |
 | **Body font** | **Inter**; **JetBrains Mono** for labels and the terminal |
 | **Signature interaction** | **Interactive terminal** — typeable `about` / `projects` / `contact`. Keyboard-friendly, works on mobile, readable before the script loads. |
-| **Themes** | Dark is the default. A sun/moon button in the nav switches to light and remembers the choice. The terminal stays dark in both. |
+| **Themes** | Dark is the default. A sun/moon button in the nav switches to light and remembers the choice. The hero and the terminal stay dark in both. |
+| **Hero** | Full-screen starry night clip (`public/hero/`), poster first, clip only when motion is allowed. Content stays in the left column, clear of the figure. |
 
 ## Stack (locked)
 
@@ -59,7 +60,9 @@ this guide describes the site as it is now.
 
 ## Design rules
 
-- Warm dark background by default (never pure black), with a matching warm light theme.
+- Deep midnight background by default (`#0b1020`, never pure black) that continues the hero sky,
+  with a matching cool light theme (`#f5f6fa`). Starry touches stay sparse and calm: a faint
+  starfield, a soft glow behind section headings, glass panels (`.glass`). No particle effects.
   **Check every UI change in both themes.**
 - One bold accent (amber), two fonts plus mono.
 - Mobile must be perfect — many visitors open the site on a phone.
