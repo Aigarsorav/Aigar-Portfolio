@@ -58,7 +58,7 @@ const { title, description, image } = Astro.props;
       // preload="none" + poster means nothing downloads until needed.
       // Reduced-motion users just keep the poster image.
       // Clips play a little slower than recorded so there is time to read them.
-      const PREVIEW_SPEED = 0.85;
+      const PREVIEW_SPEED = 0.7;
       const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (videos.length && !reduceMotion && "IntersectionObserver" in window) {

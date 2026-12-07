@@ -22,10 +22,10 @@ export const site = {
 
   email: "orav.aigar@gmail.com",
 
-  /** Footer + contact links. TODO: confirm/replace usernames + URLs. */
+  /** Footer + contact links. */
   links: {
     github: "https://github.com/Aigarsorav",
-    linkedin: "https://www.linkedin.com/in/aigarorav", // TODO: confirm LinkedIn URL
+    linkedin: "https://www.linkedin.com/in/aigar-orav-282010179/",
     // Optional extras — set to null to hide them in the footer:
     bluesky: null as string | null, // e.g. "https://bsky.app/profile/aigar.dev"
     x: null as string | null,

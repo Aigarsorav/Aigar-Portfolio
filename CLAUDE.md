@@ -83,10 +83,6 @@ this guide describes the site as it is now.
 ## Workflow
 
 1. Work on a branch and push it. Vercel builds a preview for every push.
-2. Before pushing: `pnpm build` must pass, and check the pages in both themes on desktop
-   and mobile widths.
+2. Before pushing: `pnpm build` and `pnpm check` must pass (0 errors), and check the
+   pages in both themes on desktop and mobile widths.
 3. **Merge to `main` only when Aigar says so** — `main` deploys straight to aigarorav.ee.
-
-Known issue: `pnpm check` reports 5 type errors, all in `src/pages/resume.astro`, because
-the Node type definitions (`@types/node`) are not installed. The build is not affected.
-Adding that dev dependency is a pending decision.
