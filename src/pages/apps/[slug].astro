@@ -1,0 +1,135 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NightPage from "@/components/NightPage.astro";
+import DownloadButton from "@/components/DownloadButton.astro";
+import { apps, type AppInfo } from "@/data/apps";
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+
+interface Props {
+  app: AppInfo;
+}
+const { app } = Astro.props;
+
+// The apps are signed ad hoc (no Apple developer certificate yet), so macOS
+// asks once. Since macOS 15, right-click > Open no longer skips that check.
+const install = [
+  "Download the zip and double-click it to unzip.",
+  `Drag ${app.name} into your Applications folder.`,
+  `Open ${app.name}. macOS says it cannot check the app for malware: click Done.`,
+  `Open System Settings > Privacy & Security, scroll down and click Open Anyway next to ${app.name}, then confirm with your password or Touch ID.`,
+  "From then on it opens like any other app.",
+];
+---
+
+<BaseLayout title={app.name} description={app.oneLiner} image={app.screenshots[0]?.src}>
+  <NightPage>
+    <article class="wrap pt-12 pb-20 sm:pt-16" style={`--tint:${app.tint}`}>
+      <a href="/apps" class="font-mono text-sm night-soft hover:text-accent">&larr; All apps</a>
+
+      <!-- header -->
+      <header class="mt-8 flex flex-col gap-8 md:flex-row md:items-center">
+        <img
+          src={app.icon}
+          alt=""
+          width="128"
+          height="128"
+          class="app-icon h-28 w-28 shrink-0 rounded-[28px] sm:h-32 sm:w-32"
+        />
+        <div class="min-w-0">
+          <p class="font-mono text-sm text-accent-soft">{app.playful}</p>
+          <h1 class="mt-2 text-5xl sm:text-6xl">{app.name}</h1>
+          <p class="night-soft mt-4 max-w-2xl text-lg leading-relaxed sm:text-xl">{app.oneLiner}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <DownloadButton app={app} />
+            <span class="rounded-full border border-white/15 px-4 py-2 font-mono text-xs night-soft">
+              Web version: {app.live === "live" ? "live" : "coming soon"}
+            </span>
+            {
+              app.repo && (
+                <a
+                  href={app.repo}
+                  class="rounded-lg border border-white/20 px-5 py-2.5 font-medium transition-colors duration-200 hover:border-accent hover:text-accent"
+                >
+                  Source on GitHub
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </header>
+
+      <!-- screenshots -->
+      {
+        app.screenshots.length > 0 && (
+          <section class="mt-16" aria-label="Screenshots">
+            {app.screenshots.map((shot) => (
+              <figure class="window night-glass overflow-hidden rounded-2xl">
+                <div class="flex h-9 items-center gap-2 border-b border-white/10 px-4" aria-hidden="true">
+                  <span class="h-3 w-3 rounded-full bg-[#ff5f57]" />
+                  <span class="h-3 w-3 rounded-full bg-[#febc2e]" />
+                  <span class="h-3 w-3 rounded-full bg-[#28c840]" />
+                </div>
+                <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" class="block h-auto w-full" />
+              </figure>
+            ))}
+            <p class="night-soft mt-3 font-mono text-xs">Shown with made-up sample data.</p>
+          </section>
+        )
+      }
+
+      <!-- what it does + web version -->
+      <div class="mt-16 grid gap-6 md:grid-cols-2">
+        <section class="night-glass rounded-2xl p-6 sm:p-8" aria-labelledby="does">
+          <h2 id="does" class="text-2xl">What it does</h2>
+          <ul class="mt-5 space-y-3">
+            {
+              app.does.map((line) => (
+                <li class="night-soft flex gap-3 leading-relaxed">
+                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section class="night-glass rounded-2xl p-6 sm:p-8" aria-labelledby="web">
+          <h2 id="web" class="text-2xl">In your browser</h2>
+          <p class="night-soft mt-5 leading-relaxed">{app.liveNote}</p>
+          <p class="night-soft mt-4 leading-relaxed">
+            {app.live === "live" ? "Try it below, free, with no account." : "Coming soon: free to try, with no account."}
+          </p>
+        </section>
+      </div>
+
+      <!-- install -->
+      <section class="night-glass mt-6 rounded-2xl p-6 sm:p-8" aria-labelledby="install">
+        <h2 id="install" class="text-2xl">Install on your Mac</h2>
+        <p class="night-soft mt-2 font-mono text-xs">Apple Silicon Macs (M1 or newer), macOS 12 or newer.</p>
+        <ol class="mt-6 space-y-4">
+          {
+            install.map((step, i) => (
+              <li class="flex gap-4">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/20 font-mono text-xs text-accent-soft">
+                  {i + 1}
+                </span>
+                <span class="night-soft pt-0.5 leading-relaxed">{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="night-soft mt-6 text-sm leading-relaxed">
+          macOS asks this once because the app is not signed with an Apple developer
+          certificate yet.
+        </p>
+      </section>
+    </article>
+  </NightPage>
+</BaseLayout>
+
+<style>
+  .app-icon { box-shadow: 0 18px 50px -14px color-mix(in srgb, var(--tint) 75%, transparent); }
+  .window { box-shadow: 0 40px 100px -40px color-mix(in srgb, var(--tint) 45%, transparent); }
+</style>

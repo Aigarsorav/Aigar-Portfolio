@@ -1,0 +1,37 @@
+---
+// "Download for Mac" with version and size, or a disabled "coming soon" when
+// the app has no release yet (see src/data/apps.ts).
+import type { AppInfo } from "@/data/apps";
+
+interface Props {
+  app: AppInfo;
+  /** smaller, for the list on /apps */
+  compact?: boolean;
+}
+const { app, compact = false } = Astro.props;
+const d = app.download;
+const pad = compact ? "px-5 py-2.5" : "px-6 py-3";
+---
+
+{
+  d ? (
+    <a
+      href={d.url}
+      class={`inline-flex flex-col items-center rounded-lg bg-accent-fill ${pad} font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5`}
+      data-download={app.slug}
+    >
+      <span>Download for Mac</span>
+      <span class="font-mono text-[11px] opacity-75">
+        v{d.version} &middot; {d.sizeMB} MB &middot; zip
+      </span>
+    </a>
+  ) : (
+    <span
+      class={`inline-flex cursor-not-allowed items-center justify-center rounded-lg border border-dashed border-white/25 ${pad} font-medium night-soft`}
+      aria-disabled="true"
+      data-download-soon={app.slug}
+    >
+      Download coming soon
+    </span>
+  )
+}
