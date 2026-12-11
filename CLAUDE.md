@@ -41,7 +41,16 @@ this guide describes the site as it is now.
   on the home page (newest first); `tier: "earlier"` renders a compact card.
 - `src/components/` — `Hero`, `Terminal` (React), `CaseStudy`, `ProjectCard`, `Nav`
   (includes the theme button), `Footer`, `SEO`.
-- `src/pages/` — `index`, `about`, `tools`, `resume`, `404`.
+- `src/pages/` — `index`, `about`, `tools`, `resume`, `404`, and `apps/` (the free apps list
+  and one page per app).
+- `src/data/apps.ts` — the free Mac apps (Music Video, Job Search, Lead Finder): texts,
+  screenshots and downloads. Downloads are zips on GitHub Releases in the public repo
+  `Aigarsorav/mp-releases`; leave `download` empty until a release exists. The app
+  agents build the zips; this repo never builds apps. `docs/app-core-interface.md` is the
+  contract for the web cores the app agents write.
+- `public/apps/<slug>/` — app icon and screenshots (made-up sample data only).
+- The `/apps` pages use their own night-sky look (`NightPage`, `Starfield`), dark in both
+  themes, in the style of the Music Video app.
 - `public/projects/` — one poster image (`.jpg`) and one short muted clip (`.mp4`) per project.
 - `resume-src/` — editable source of `public/resume.pdf`. The README has the commands.
 

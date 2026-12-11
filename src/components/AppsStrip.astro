@@ -1,0 +1,91 @@
+---
+// Home: the free apps right under the hero. Each card floats slowly at its own
+// pace (CSS only, still with reduced motion) and lifts on hover or focus.
+import { apps } from "@/data/apps";
+---
+
+<section id="apps" class="wrap scroll-mt-20 pt-4 pb-12" aria-labelledby="apps-title">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="font-mono text-sm text-accent">// free apps</p>
+      <h2 id="apps-title" class="glow-heading mt-2 text-3xl sm:text-5xl">Use what I've built</h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        Small tools I made for my own work. Download them for your Mac, free.
+      </p>
+    </div>
+    <a href="/apps" class="font-mono text-sm text-accent underline-offset-4 hover:underline">All apps &rarr;</a>
+  </div>
+
+  <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      apps.map((app, i) => (
+        <li class="app-float" style={`--i:${i}; --tint:${app.tint}`}>
+          <a
+            href={`/apps/${app.slug}`}
+            class="app-card glass group flex h-full flex-col rounded-2xl p-6"
+          >
+            <img
+              src={app.icon}
+              alt=""
+              width="72"
+              height="72"
+              loading="lazy"
+              class="app-icon h-[72px] w-[72px] rounded-[18px]"
+            />
+            <h3 class="mt-5 text-2xl">{app.playful}</h3>
+            <p class="mt-1 font-mono text-xs text-muted">{app.name} &middot; Mac app</p>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{app.oneLiner}</p>
+            <span class="mt-5 font-mono text-sm text-accent">
+              Try it <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  /* each card bobs gently, out of step with the others */
+  .app-float {
+    animation: bob calc(6s + var(--i) * 1.3s) ease-in-out calc(var(--i) * -1.7s) infinite;
+  }
+  /* holds still while you aim at it */
+  .app-float:hover,
+  .app-float:focus-within { animation-play-state: paused; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .app-card {
+    transition:
+      transform 0.3s var(--ease-out-soft),
+      box-shadow 0.3s var(--ease-out-soft),
+      border-color 0.3s;
+  }
+  .app-card:hover,
+  .app-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+    box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--tint) 60%, transparent);
+  }
+  .app-icon {
+    box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--tint) 70%, transparent);
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+  .app-card:hover .app-icon,
+  .app-card:focus-visible .app-icon {
+    transform: rotate(-4deg) scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app-float { animation: none; }
+    .app-card,
+    .app-icon { transition: none; }
+    .app-card:hover,
+    .app-card:focus-visible,
+    .app-card:hover .app-icon,
+    .app-card:focus-visible .app-icon { transform: none; }
+  }
+</style>
