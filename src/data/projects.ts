@@ -153,7 +153,7 @@ export const projects: Project[] = [
     title: "MatchMe",
     tagline: "A dating app — smart matching, profiles and real-time chat.",
     blurb:
-      "Written by hand, all of it. A matching algorithm pairs people on preferences, age, location and interests, then WebSocket chat with typing indicators and unread badges. React front end, Spring Boot API, Postgres, Docker.",
+      "A KOOD/Jõhvi team project. My part, written by hand: login, data collection and the matching algorithm, a weighted score over preferences, age, location and interests. The app also has WebSocket chat. React, Spring Boot, Postgres, Docker.",
     stack: ["TypeScript", "React", "Java", "Spring Boot", "PostgreSQL", "Docker"],
     status: "Source only",
     repo: "https://github.com/Aigarsorav/Matchme",
@@ -183,8 +183,8 @@ export const projects: Project[] = [
     title: "Terramantes",
     tagline: "An online store for Italian gourmet foods.",
     blurb:
-      "A full storefront with category navigation, price filter, sorting, quick-view and add-to-cart across 40+ products with variants.",
-    stack: ["WordPress", "WooCommerce", "PHP", "JavaScript"],
+      "A side project with a friend: a storefront with category navigation, price filter, sorting, quick-view and add-to-cart across 40+ products with variants. My part: shop setup, design and layout, products and content.",
+    stack: ["WordPress", "WooCommerce"],
     status: "Live",
     repo: null,
     demo: "https://terramantes.ee",
